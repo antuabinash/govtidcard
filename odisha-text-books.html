@@ -465,7 +465,7 @@
                 <details><summary>How do I download a full book or chapter-wise PDF?</summary><p>Open your class, find the book, and tap Download for the full book PDF — or tap Chapters to choose and download individual chapter PDFs. A green tick shows items you have already downloaded.</p></details>
                 <details><summary>Which editions and subjects are available?</summary><p>The New Books (2026–27) tab includes all 86 NEP/BSE Odia medium books for Class 1 to Class 10, covering all subjects. Old Books, FLN/Sisu Vatika, 10th guides, essays and D.El.Ed books are in the tabs above.</p></details>
                 <details><summary>Can I save my favourite books?</summary><p>Yes. Tap the bookmark on any book or PDF, then use the Saved filter. Your saved list stays on your own device.</p></details>
-                <details><summary>A PDF opened in a new tab instead of downloading directly. What now?</summary><p>Tap the Download/Save icon in your browser or PDF viewer toolbar to save it to your device. This happens automatically if a browser restricts direct cross-origin saving.</p></details>
+                <details><summary>The download did not start. What now?</summary><p>Check your browser's Downloads folder or notification bar first. You can also tap the eye icon to open and read the PDF online.</p></details>
             </div>
         </section>
     </main>
@@ -499,7 +499,7 @@
                     <small id="modalFullMeta">Complete textbook</small>
                 </div>
                 <div class="modal-full-actions">
-                    <a class="dl" id="modalFullDl" href="#" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-download"/></svg><span class="t">Full PDF</span></a>
+                    <a class="dl js-dl" id="modalFullDl" href="#" download><svg class="i"><use href="#i-download"/></svg><span class="t">Full PDF</span></a>
                     <a class="ic" id="modalFullView" href="#" target="_blank" rel="noopener noreferrer" aria-label="Read full book online" title="Read online"><svg class="i"><use href="#i-eye"/></svg></a>
                 </div>
             </div>
@@ -517,6 +517,8 @@
     (function () {
         'use strict';
         var CATALOG_URL = 'odisha_textbooks_catalog.json?v=20261226';
+        var R2_ORIGIN = 'https://pub-e98ab597c90d43c3ae01732915c1bafd.r2.dev';
+        var DOWNLOAD_PROXY = 'https://sikhyaksathi-pdf-dl.odiakidsapp.workers.dev';
         var VALID_TABS = ['new', 'fln', 'old', 'more'];
         var $ = function (s, r) { return (r || document).querySelector(s); };
         var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -595,6 +597,15 @@
             var s = String(u || '').trim();
             return /^https:\/\//i.test(s) ? s : '#';
         }
+        function buildDownloadUrl(rawUrl, filename) {
+            var u = safePdfUrl(rawUrl);
+            if (u === '#') return '#';
+            if (u.indexOf(R2_ORIGIN + '/') === 0) {
+                var path = u.slice(R2_ORIGIN.length);
+                return DOWNLOAD_PROXY + path + (filename ? ('?name=' + encodeURIComponent(filename)) : '');
+            }
+            return u;
+        }
         function safeFileName(title, url) {
             var fallback = 'odisha-textbook.pdf';
             try {
@@ -659,16 +670,16 @@
             } catch (e) {}
         }
 
-        /* ---------- Cross-Origin Safe PDF Download ---------- */
-        function triggerPdfDownload(btn, url, filename, doneId, labelTitle) {
-            if (!url || url === '#') return;
+        /* ---------- Direct Download Feedback (handled by Cloudflare Worker) ---------- */
+        function markDownloadStarted(btn, doneId, labelTitle, filename) {
             var original = btn.dataset.original || btn.innerHTML;
             btn.dataset.original = original;
+            btn.classList.remove('is-started');
             btn.classList.add('is-starting');
             btn.innerHTML = '<span class="spin"></span><span class="t">Starting…</span>';
-            showToast('Downloading ' + (labelTitle || filename) + '…');
+            showToast('Download started: ' + (labelTitle || filename || 'PDF'));
 
-            function markComplete(msg) {
+            setTimeout(function () {
                 btn.classList.remove('is-starting');
                 btn.classList.add('is-started');
                 btn.innerHTML = '<svg class="i"><use href="#i-check"/></svg><span class="t">Done</span>';
@@ -677,34 +688,11 @@
                     persistLists();
                     syncAllDoneMarks();
                 }
-                if (msg) showToast(msg);
                 setTimeout(function () {
                     btn.classList.remove('is-started');
                     btn.innerHTML = original;
                 }, 3200);
-            }
-
-            fetch(url, { mode: 'cors' })
-                .then(function (res) {
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    return res.blob();
-                })
-                .then(function (blob) {
-                    var blobUrl = URL.createObjectURL(blob);
-                    var tmp = document.createElement('a');
-                    tmp.href = blobUrl;
-                    tmp.download = filename;
-                    tmp.style.display = 'none';
-                    document.body.appendChild(tmp);
-                    tmp.click();
-                    document.body.removeChild(tmp);
-                    setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 15000);
-                    markComplete('Download saved: ' + filename);
-                })
-                .catch(function () {
-                    window.open(url, '_blank', 'noopener,noreferrer');
-                    markComplete('Opened PDF in new tab — tap Download in your browser to save.');
-                });
+            }, 900);
         }
 
         function syncAllDoneMarks() {
@@ -735,11 +723,12 @@
                 fullBar.hidden = false;
                 $('#modalFullMeta').textContent = ctx.fullMeta || 'Complete textbook PDF';
                 var dl = $('#modalFullDl');
-                dl.href = safePdfUrl(ctx.fullUrl);
-                dl.dataset.url = safePdfUrl(ctx.fullUrl);
-                dl.dataset.filename = safeFileName(ctx.title, ctx.fullUrl);
+                var fn = safeFileName(ctx.title, ctx.fullUrl);
+                dl.href = buildDownloadUrl(ctx.fullUrl, fn);
+                dl.setAttribute('download', fn);
                 dl.dataset.doneId = ctx.fullDoneId || '';
                 dl.dataset.title = ctx.title || '';
+                dl.dataset.filename = fn;
                 $('#modalFullView').href = safePdfUrl(ctx.fullUrl);
             } else {
                 fullBar.hidden = true;
@@ -785,11 +774,12 @@
                 var isSaved = saved.has(it.id);
                 var u = safePdfUrl(it.url);
                 var fn = safeFileName(it.title, u);
+                var dlUrl = buildDownloadUrl(u, fn);
                 html += '<li class="ch-row' + (isDone ? ' is-done' : '') + '" data-done-id="' + escHtml(it.id) + '">';
                 html += '<span class="ch-idx" aria-hidden="true">' + (idx + 1) + '<span class="c-done"><svg class="i"><use href="#i-check"/></svg></span></span>';
                 html += '<div class="ch-title">' + escHtml(it.title) + (it.trail ? '<div style="font-size:11.5px;color:var(--muted);font-weight:500;">' + escHtml(it.trail) + '</div>' : '') + '</div>';
                 html += '<div class="ch-actions">';
-                html += '<a class="dl js-dl" href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer" data-url="' + escHtml(u) + '" data-filename="' + escHtml(fn) + '" data-done-id="' + escHtml(it.id) + '" data-title="' + escHtml(it.title) + '" aria-label="Download ' + escHtml(it.title) + ' PDF"><svg class="i"><use href="#i-download"/></svg><span class="t">PDF</span></a>';
+                html += '<a class="dl js-dl" href="' + escHtml(dlUrl) + '" download="' + escHtml(fn) + '" data-done-id="' + escHtml(it.id) + '" data-title="' + escHtml(it.title) + '" data-filename="' + escHtml(fn) + '" aria-label="Download ' + escHtml(it.title) + ' PDF"><svg class="i"><use href="#i-download"/></svg><span class="t">PDF</span></a>';
                 html += '<a class="ic" href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer" aria-label="Read ' + escHtml(it.title) + ' online" title="Read online"><svg class="i"><use href="#i-eye"/></svg></a>';
                 html += '<button class="ic fav js-fav" type="button" data-fav-id="' + escHtml(it.id) + '" data-fav-title="' + escHtml(it.title) + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="Save: ' + escHtml(it.title) + '" title="Save"><svg class="i"><use href="#i-bookmark"/></svg></button>';
                 html += '</div></li>';
@@ -802,11 +792,6 @@
         modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
         modalFilter.addEventListener('input', renderModalItems);
-        $('#modalFullDl').addEventListener('click', function (e) {
-            e.preventDefault();
-            var b = e.currentTarget;
-            triggerPdfDownload(b, b.dataset.url, b.dataset.filename, b.dataset.doneId, b.dataset.title);
-        });
 
         /* ---------- Lookup maps for modal opening ---------- */
         var bookLookup = {};
@@ -817,6 +802,7 @@
             var meta = TILE_MAP[book.cat] || TILE_MAP.odia;
             var u = safePdfUrl(book.fullUrl);
             var fn = safeFileName(book.title, u);
+            var dlUrl = buildDownloadUrl(u, fn);
             var isDone = done.has(book.id);
             var isSaved = saved.has(book.id);
             var chCount = book.chapters ? book.chapters.length : 0;
@@ -834,7 +820,7 @@
             if (chCount > 0) {
                 h += '<button class="ch-btn js-open-chapters" type="button" data-book-id="' + escHtml(book.id) + '" aria-label="View ' + chCount + ' chapters of ' + escHtml(book.title) + '"><svg class="i"><use href="#i-list"/></svg><span class="ct">Chapters (' + chCount + ')</span></button>';
             }
-            h += '<a class="dl js-dl" href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer" data-url="' + escHtml(u) + '" data-filename="' + escHtml(fn) + '" data-done-id="' + escHtml(book.id) + '" data-title="' + escHtml(book.title) + '" aria-label="Download ' + escHtml(book.title) + ' Class ' + escHtml(cls.classNum) + ' full PDF"><svg class="i"><use href="#i-download"/></svg><span class="t">Download</span></a>';
+            h += '<a class="dl js-dl" href="' + escHtml(dlUrl) + '" download="' + escHtml(fn) + '" data-done-id="' + escHtml(book.id) + '" data-title="' + escHtml(book.title) + '" data-filename="' + escHtml(fn) + '" aria-label="Download ' + escHtml(book.title) + ' Class ' + escHtml(cls.classNum) + ' full PDF"><svg class="i"><use href="#i-download"/></svg><span class="t">Download</span></a>';
             h += '<a class="ic" href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer" aria-label="Read ' + escHtml(book.title) + ' online" title="Read online"><svg class="i"><use href="#i-eye"/></svg></a>';
             h += '<button class="ic fav js-fav" type="button" data-fav-id="' + escHtml(book.id) + '" data-fav-title="' + escHtml(book.title + ' (Class ' + cls.classNum + ')') + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="Save: ' + escHtml(book.title) + '" title="Save"><svg class="i"><use href="#i-bookmark"/></svg></button>';
             h += '</div></li>';
@@ -846,6 +832,7 @@
             var meta = TILE_MAP[cat] || TILE_MAP.odia;
             var u = safePdfUrl(item.url);
             var fn = safeFileName(item.title, u);
+            var dlUrl = buildDownloadUrl(u, fn);
             var isDone = done.has(item.id);
             var isSaved = saved.has(item.id);
 
@@ -856,7 +843,7 @@
             h += '<p class="sub"><i></i>' + escHtml(subtitle || meta.label) + '</p>';
             h += '</div>';
             h += '<div class="b-actions">';
-            h += '<a class="dl js-dl" href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer" data-url="' + escHtml(u) + '" data-filename="' + escHtml(fn) + '" data-done-id="' + escHtml(item.id) + '" data-title="' + escHtml(item.title) + '" aria-label="Download ' + escHtml(item.title) + ' PDF"><svg class="i"><use href="#i-download"/></svg><span class="t">Download</span></a>';
+            h += '<a class="dl js-dl" href="' + escHtml(dlUrl) + '" download="' + escHtml(fn) + '" data-done-id="' + escHtml(item.id) + '" data-title="' + escHtml(item.title) + '" data-filename="' + escHtml(fn) + '" aria-label="Download ' + escHtml(item.title) + ' PDF"><svg class="i"><use href="#i-download"/></svg><span class="t">Download</span></a>';
             h += '<a class="ic" href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer" aria-label="Read ' + escHtml(item.title) + ' online" title="Read online"><svg class="i"><use href="#i-eye"/></svg></a>';
             h += '<button class="ic fav js-fav" type="button" data-fav-id="' + escHtml(item.id) + '" data-fav-title="' + escHtml(item.title) + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="Save: ' + escHtml(item.title) + '" title="Save"><svg class="i"><use href="#i-bookmark"/></svg></button>';
             h += '</div></li>';
@@ -1152,8 +1139,12 @@
 
             var dlBtn = e.target.closest('.js-dl');
             if (dlBtn) {
-                e.preventDefault();
-                triggerPdfDownload(dlBtn, dlBtn.dataset.url, dlBtn.dataset.filename, dlBtn.dataset.doneId, dlBtn.dataset.title);
+                var href = dlBtn.getAttribute('href');
+                if (!href || href === '#') {
+                    e.preventDefault();
+                    return;
+                }
+                markDownloadStarted(dlBtn, dlBtn.dataset.doneId, dlBtn.dataset.title, dlBtn.dataset.filename);
                 return;
             }
 
