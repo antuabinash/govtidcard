@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Lesson Plans - ଶିକ୍ଷକ ସାଥୀ</title>
-    <meta name="description" content="Browse Odisha lesson plans by class, subject and chapter. Panchapadi steps, competencies, learning outcomes and TLM for every period.">
+    <meta name="description" content="Offline-ready Odisha Panchapadi lesson plans for Sisu Vatika and Class 1 to Class 8. Complete period-wise CG, competency, learning outcomes and TLM.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://sikhyaksathi.in/testplan.html">
 
@@ -134,7 +134,9 @@
         .step { display: flex; gap: 12px; }
         .step .n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
         .step .body { flex: 1; min-width: 0; }
-        .actions { display: grid; gap: 10px; margin-top: 18px; }
+        .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+        .pager .btn[disabled] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+        .actions { display: grid; gap: 10px; margin-top: 12px; }
         @media (min-width: 560px) { .actions { grid-template-columns: repeat(3, 1fr); } }
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: transform 0.15s; }
         .btn:active { transform: scale(0.97); }
@@ -179,6 +181,7 @@
             <symbol id="i-period" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
             <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
             <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+            <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
         </defs>
     </svg>
 
@@ -215,21 +218,23 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
-        const DB_BASE_URL = 'https://livequizapp-5e433-default-rtdb.firebaseio.com';
+        const LP_VERSION = '20261227-1';
+        const LP_INDEX_URL = `lesson_plans_v2/index.json?v=${LP_VERSION}`;
 
-        let dbIndex = {};
+        let dbIndex = null;
+        let classMetaMap = {};
         let currentPath = [];
         let isViewingLesson = false;
         let currentLessonKey = null;
         let depth = 0;          // in-app history depth (phone back button support)
         let popping = false;    // true while restoring a history entry
 
-        // Smart cache for progressive loading
-        const cache = { subjects: {}, chapters: {}, data: {} };
+        // Offline-first in-memory cache (1 fetch per class, 0 Firebase calls)
+        const cache = { classes: {}, subjects: {}, chapters: {}, data: {} };
 
         const $ = id => document.getElementById(id);
         const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        const pretty = s => String(s).replace(/_/g, ' ');
+        const pretty = s => (classMetaMap[s] && classMetaMap[s].label) ? classMetaMap[s].label : String(s).replace(/_/g, ' ');
         const icon = id => `<svg class="i"><use href="#${id}"/></svg>`;
 
         // ================= THEME =================
@@ -268,10 +273,19 @@
             return (!text || text === 'nan') ? 'No data available.' : String(text);
         }
 
+        // Formats pipe-separated curriculum lines cleanly for reading
+        function formatStepText(text) {
+            if (!text || text === 'nan') return 'No data available.';
+            return String(text)
+                .replace(/\s*\|\s*/g, '\n')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim() || 'No data available.';
+        }
+
         // Removes all content inside square brackets [ ].
         function cleanBracketData(text) {
             if (!text || text === 'nan') return 'No data available.';
-            const cleaned = String(text).replace(/\[.*?\]/g, '').replace(/\s{2,}/g, ' ').trim();
+            const cleaned = String(text).replace(/\[.*?\]/g, '').replace(/\s*\|\s*/g, '\n').replace(/[ \t]{2,}/g, ' ').trim();
             return cleaned || 'No data available.';
         }
 
@@ -338,23 +352,25 @@
         function init() {
             $('retryBtn').hidden = true;
             $('loading-spinner').hidden = false;
-            $('status-title').textContent = 'Connecting to database…';
-            $('status-msg').textContent = 'Loading curriculum data securely.';
+            $('status-title').textContent = 'Loading lesson plan library…';
+            $('status-msg').textContent = 'Preparing offline-ready Panchapadi curriculum data.';
             $('status-section').hidden = false;
 
-            fetch(`${DB_BASE_URL}/.json?shallow=true`)
-                .then(res => { if (!res.ok) throw new Error('Network response was not ok'); return res.json(); })
+            fetch(LP_INDEX_URL)
+                .then(res => { if (!res.ok) throw new Error('Index missing'); return res.json(); })
                 .then(data => {
-                    dbIndex = data || {};
+                    dbIndex = data || { classes: [] };
+                    classMetaMap = {};
+                    (dbIndex.classes || []).forEach(c => { classMetaMap[c.id] = c; });
                     $('status-section').hidden = true;
                     history.replaceState({ depth: 0, path: [], lesson: null }, '');
                     silent(renderClasses);
                 })
                 .catch(err => {
-                    console.error('Firebase Connection Error:', err);
+                    console.error('Lesson Plan Index Error:', err);
                     $('loading-spinner').hidden = true;
-                    $('status-title').textContent = 'Connection failed';
-                    $('status-msg').textContent = 'Could not reach the database. Please check your internet connection.';
+                    $('status-title').textContent = 'Could not load lesson plans';
+                    $('status-msg').textContent = 'Please check your connection and tap Try again.';
                     $('retryBtn').hidden = false;
                 });
         }
@@ -451,14 +467,37 @@
 
         // ================= RENDERING FLOW =================
 
+        async function ensureClassLoaded(className) {
+            if (cache.classes[className]) return cache.classes[className];
+            const meta = classMetaMap[className];
+            const url = (meta && meta.file ? meta.file : `lesson_plans_v2/${encodeURIComponent(className)}.json`) + `?v=${LP_VERSION}`;
+            showLoader(`Loading ${pretty(className)}…`);
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('bad response');
+                const data = await res.json();
+                cache.classes[className] = data || {};
+                cache.subjects[className] = Object.keys(cache.classes[className]);
+                hideLoader();
+                return cache.classes[className];
+            } catch (e) {
+                console.error(e);
+                hideLoader();
+                showToast('Could not load class lesson plans. Please try again.');
+                return null;
+            }
+        }
+
         function renderClasses() {
             currentPath = []; isViewingLesson = false; updateHeader('Select Class'); clearView();
-            const rows = Object.keys(dbIndex)
-                .filter(k => /^class/i.test(k) && !/cwsn|scholarship/i.test(k))
-                .sort(smartSort)
-                .map(name => ({
-                    tone: 't-indigo', icon: 'i-class', title: pretty(name), sub: 'View subjects', action: 'subjects', args: [name]
-                }));
+            const rows = (dbIndex && dbIndex.classes ? dbIndex.classes : []).map(c => ({
+                tone: 't-indigo',
+                icon: 'i-class',
+                title: c.odia ? `${c.label} (${c.odia})` : c.label,
+                sub: `${c.subjectCount} subjects · ${c.chapterCount} chapters · ${c.periodCount.toLocaleString('en-IN')} periods`,
+                action: 'subjects',
+                args: [c.id]
+            }));
             if (rows.length === 0) { $('app-content').innerHTML = `<div class="none">No classes available.</div>`; }
             else renderTiles('Classes', rows);
             commit();
@@ -466,33 +505,32 @@
 
         async function fetchSubjects(className) {
             if (cache.subjects[className]) { renderSubjects(className); return; }
-            showLoader('Loading subjects…');
-            try {
-                const res = await fetch(`${DB_BASE_URL}/${encodeURIComponent(className)}.json?shallow=true`);
-                if (!res.ok) throw new Error('bad response');
-                const data = await res.json();
-                const raw = data ? Object.keys(data).filter(k => k !== '_hidden') : [];
-
-                const checks = await Promise.all(raw.map(async subName => {
-                    try {
-                        const h = await fetch(`${DB_BASE_URL}/${encodeURIComponent(className)}/${encodeURIComponent(subName)}/_hidden.json`);
-                        return { subName, hidden: (await h.json()) === true };
-                    } catch (e) { return { subName, hidden: false }; }
-                }));
-                cache.subjects[className] = checks.filter(c => !c.hidden).map(c => c.subName);
-                hideLoader();
-                renderSubjects(className);
-            } catch (e) {
-                console.error(e); hideLoader();
-                showToast('Could not load subjects. Please try again.');
-            }
+            const data = await ensureClassLoaded(className);
+            if (data) renderSubjects(className);
         }
 
         function renderSubjects(className) {
             currentPath = [className]; isViewingLesson = false; updateHeader(pretty(className)); clearView();
-            const rows = (cache.subjects[className] || []).slice().sort(smartSort).map(sub => ({
-                tone: 't-blue', icon: 'i-subject', title: sub, sub: 'View chapters', action: 'chapters', args: [className, sub]
-            }));
+            const meta = classMetaMap[className];
+            const subStats = {};
+            if (meta && Array.isArray(meta.subjects)) {
+                meta.subjects.forEach(s => { subStats[s.name] = s; });
+            }
+            const clsData = cache.classes[className] || {};
+            const names = (meta && meta.subjects ? meta.subjects.map(s => s.name) : Object.keys(clsData)).filter(n => clsData[n]);
+            const rows = names.map(sub => {
+                const st = subStats[sub];
+                const chCount = st ? st.chapters : Object.keys(clsData[sub] || {}).length;
+                const pCount = st ? st.periods : Object.values(clsData[sub] || {}).reduce((acc, v) => acc + Object.keys(v || {}).length, 0);
+                return {
+                    tone: 't-blue',
+                    icon: 'i-subject',
+                    title: sub,
+                    sub: `${chCount} chapters · ${pCount.toLocaleString('en-IN')} periods`,
+                    action: 'chapters',
+                    args: [className, sub]
+                };
+            });
             if (rows.length === 0) $('app-content').innerHTML = `<div class="none">No subjects available.</div>`;
             else renderTiles('Subjects', rows);
             commit();
@@ -500,34 +538,29 @@
 
         async function fetchChapters(className, subName) {
             const pathKey = `${className}/${subName}`;
-            if (cache.chapters[pathKey]) { renderChapters(className, subName); return; }
-            showLoader('Loading chapters…');
-            try {
-                const res = await fetch(`${DB_BASE_URL}/${encodeURIComponent(className)}/${encodeURIComponent(subName)}.json?shallow=true`);
-                if (!res.ok) throw new Error('bad response');
-                const data = await res.json();
-                const raw = data ? Object.keys(data).filter(k => k !== '_hidden') : [];
-
-                const checks = await Promise.all(raw.map(async chapName => {
-                    try {
-                        const h = await fetch(`${DB_BASE_URL}/${encodeURIComponent(className)}/${encodeURIComponent(subName)}/${encodeURIComponent(chapName)}/_hidden.json`);
-                        return { chapName, hidden: (await h.json()) === true };
-                    } catch (e) { return { chapName, hidden: false }; }
-                }));
-                cache.chapters[pathKey] = checks.filter(c => !c.hidden).map(c => c.chapName);
-                hideLoader();
-                renderChapters(className, subName);
-            } catch (e) {
-                console.error(e); hideLoader();
-                showToast('Could not load chapters. Please try again.');
+            if (!cache.classes[className]) {
+                const data = await ensureClassLoaded(className);
+                if (!data) return;
             }
+            cache.chapters[pathKey] = Object.keys((cache.classes[className] || {})[subName] || {});
+            renderChapters(className, subName);
         }
 
         function renderChapters(className, subName) {
             currentPath = [className, subName]; isViewingLesson = false; updateHeader(subName); clearView();
-            const rows = (cache.chapters[`${className}/${subName}`] || []).slice().sort(smartSort).map(ch => ({
-                tone: 't-teal', icon: 'i-chapter', title: ch, sub: 'View periods', action: 'periods', args: [className, subName, ch]
-            }));
+            const subObj = ((cache.classes[className] || {})[subName]) || {};
+            const chList = cache.chapters[`${className}/${subName}`] || Object.keys(subObj);
+            const rows = chList.slice().sort(smartSort).map(ch => {
+                const pCount = Object.keys(subObj[ch] || {}).length;
+                return {
+                    tone: 't-teal',
+                    icon: 'i-chapter',
+                    title: ch,
+                    sub: `${pCount} period${pCount === 1 ? '' : 's'}`,
+                    action: 'periods',
+                    args: [className, subName, ch]
+                };
+            });
             if (rows.length === 0) $('app-content').innerHTML = `<div class="none">No chapters available.</div>`;
             else renderTiles('Chapters', rows);
             commit();
@@ -535,19 +568,12 @@
 
         async function fetchPeriods(className, subName, chapName) {
             const pathKey = `${className}/${subName}/${chapName}`;
-            if (cache.data[pathKey]) { renderPeriods(className, subName, chapName); return; }
-            showLoader('Loading lesson plans…');
-            try {
-                const res = await fetch(`${DB_BASE_URL}/${encodeURIComponent(className)}/${encodeURIComponent(subName)}/${encodeURIComponent(chapName)}.json`);
-                if (!res.ok) throw new Error('bad response');
-                const data = await res.json();
-                cache.data[pathKey] = data || {};
-                hideLoader();
-                renderPeriods(className, subName, chapName);
-            } catch (e) {
-                console.error(e); hideLoader();
-                showToast('Could not load lesson plans. Please try again.');
+            if (!cache.classes[className]) {
+                const data = await ensureClassLoaded(className);
+                if (!data) return;
             }
+            cache.data[pathKey] = (((cache.classes[className] || {})[subName]) || {})[chapName] || {};
+            renderPeriods(className, subName, chapName);
         }
 
         function renderPeriods(className, subName, chapName) {
@@ -587,11 +613,11 @@
                 competency: getRawText(plan.Competency),
                 lo: cleanBracketData(plan.LearningOutcomes),
                 steps: [
-                    ['Adhiti', getRawText(p.Aditi || p.Adhiti)],
-                    ['Bodha', getRawText(p.Bodha)],
-                    ['Abhyasa', getRawText(p.Abhyasa)],
-                    ['Prayoga', getRawText(p.Prayoga)],
-                    ['Prasara', getRawText(p.Prasara)]
+                    ['Adhiti (ଅଧୀତି)', formatStepText(p.Adhiti || p.Aditi)],
+                    ['Bodha (ବୋଧ)', formatStepText(p.Bodha)],
+                    ['Abhyasa (ଅଭ୍ୟାସ)', formatStepText(p.Abhyasa)],
+                    ['Prayoga (ପ୍ରୟୋଗ)', formatStepText(p.Prayoga)],
+                    ['Prasara (ପ୍ରସାର)', formatStepText(p.Prasara)]
                 ],
                 tlm: randomizeTLM(plan.TLM)
             };
@@ -613,13 +639,20 @@
             viewer.hidden = false;
             window.scrollTo(0, 0);
 
+            const orderedKeys = Array.isArray(periodData)
+                ? periodData.map((_, i) => String(i))
+                : Object.keys(periodData).sort((a, b) => smartSort((periodData[a] || {}).Period || a, (periodData[b] || {}).Period || b));
+            const curIdx = orderedKeys.indexOf(String(periodKey));
+            const prevKey = curIdx > 0 ? orderedKeys[curIdx - 1] : null;
+            const nextKey = (curIdx >= 0 && curIdx < orderedKeys.length - 1) ? orderedKeys[curIdx + 1] : null;
+
             const L = buildLesson(plan, periodKey);
             const colors = ['#4F5BE8', '#1D86E8', '#0E9F87', '#E8742A', '#E0457B'];
 
             viewer.innerHTML = `
                 <div class="plan-header">
                     <div class="plan-topic">${esc(L.period)}</div>
-                    <div class="plan-meta">${esc(pretty(className))} • ${esc(subName)}</div>
+                    <div class="plan-meta">${esc(pretty(className))} • ${esc(subName)} • ${esc(chapName)}</div>
                 </div>
                 <div class="section-box"><div class="section-title">Curricular Goal</div><div class="read-area">${esc(L.cg)}</div></div>
                 <div class="section-box"><div class="section-title">Competency</div><div class="read-area">${esc(L.competency)}</div></div>
@@ -634,6 +667,11 @@
 
                 <div class="section-box" style="--c:#16A34A"><div class="section-title">TLM required</div><div class="read-area">${esc(L.tlm)}</div></div>
 
+                <div class="pager">
+                    <button class="btn btn-ghost" type="button" id="prevPeriodBtn" ${prevKey === null ? 'disabled' : ''}>${icon('i-prev')} Previous period</button>
+                    <button class="btn btn-ghost" type="button" id="nextPeriodBtn" ${nextKey === null ? 'disabled' : ''}>Next period ${icon('i-chev')}</button>
+                </div>
+
                 <div class="actions">
                     <button class="btn btn-primary" type="button" id="copyBtn">${icon('i-copy')} Copy plan</button>
                     <a class="btn btn-ghost" href="printtest.html">${icon('i-print')} Daily planner</a>
@@ -641,6 +679,8 @@
                 </div>`;
 
             $('closeBtn').addEventListener('click', navigateBack);
+            if (prevKey !== null) $('prevPeriodBtn').addEventListener('click', () => silent(() => renderLessonPlan(className, subName, chapName, prevKey)));
+            if (nextKey !== null) $('nextPeriodBtn').addEventListener('click', () => silent(() => renderLessonPlan(className, subName, chapName, nextKey)));
             $('copyBtn').addEventListener('click', () => {
                 const text = [
                     `${L.period} (${pretty(className)} • ${subName})`,

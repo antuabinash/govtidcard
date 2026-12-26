@@ -1,0 +1,486 @@
+{
+  "version": "2026-12-27-1",
+  "generatedAt": "2026-12-26T18:40:41+00:00",
+  "stats": {
+    "classes": 9,
+    "subjects": 61,
+    "chapters": 807,
+    "periods": 9804
+  },
+  "classes": [
+    {
+      "id": "Class_Balvatika",
+      "label": "Sisu Vatika (Balvatika)",
+      "odia": "ଶିଶୁ ବାଟିକା",
+      "stage": "Foundational",
+      "file": "lesson_plans_v2/Class_Balvatika.json",
+      "subjectCount": 7,
+      "chapterCount": 36,
+      "periodCount": 323,
+      "subjects": [
+        {
+          "name": "ଶିଶୁବାଟିକା-୩",
+          "chapters": 20,
+          "periods": 199,
+          "bookId": null
+        },
+        {
+          "name": "ଶିଶୁ ବାଟିକା କାର୍ଯ୍ୟପୁସ୍ତିକା (Sisu Vatika Workbook)",
+          "chapters": 1,
+          "periods": 109,
+          "bookId": null
+        },
+        {
+          "name": "ଶାରୀରିକ ବିକାଶ",
+          "chapters": 3,
+          "periods": 3,
+          "bookId": null
+        },
+        {
+          "name": "ସାମାଜିକ ଓ ଆବେଗିକ ବିକାଶ",
+          "chapters": 3,
+          "periods": 3,
+          "bookId": null
+        },
+        {
+          "name": "ବୌଦ୍ଧିକ ବିକାଶ",
+          "chapters": 4,
+          "periods": 4,
+          "bookId": null
+        },
+        {
+          "name": "ଭାଷାଗତ ବିକାଶ",
+          "chapters": 3,
+          "periods": 3,
+          "bookId": null
+        },
+        {
+          "name": "କଳା, ସୌନ୍ଦର୍ଯ୍ୟ ଓ ସୃଜନାତ୍ମକ ବିକାଶ",
+          "chapters": 2,
+          "periods": 2,
+          "bookId": null
+        }
+      ]
+    },
+    {
+      "id": "Class_1",
+      "label": "Class 1",
+      "odia": "ପ୍ରଥମ ଶ୍ରେଣୀ",
+      "stage": "Foundational",
+      "file": "lesson_plans_v2/Class_1.json",
+      "subjectCount": 3,
+      "chapterCount": 56,
+      "periodCount": 651,
+      "subjects": [
+        {
+          "name": "ଝୁଲଣା-୧ (ଭାଷା ଶିକ୍ଷା)",
+          "chapters": 23,
+          "periods": 368,
+          "bookId": "nep-c1-b1"
+        },
+        {
+          "name": "ଝୁଲଣା-୧ (ପରିବେଶ ଭିତ୍ତିକ ଭାଷା ଶିକ୍ଷା)",
+          "chapters": 23,
+          "periods": 184,
+          "bookId": "nep-c1-b1"
+        },
+        {
+          "name": "ଗଣିତ ଖେଳ",
+          "chapters": 10,
+          "periods": 99,
+          "bookId": "nep-c1-b2"
+        }
+      ]
+    },
+    {
+      "id": "Class_2",
+      "label": "Class 2",
+      "odia": "ଦ୍ୱିତୀୟ ଶ୍ରେଣୀ",
+      "stage": "Foundational",
+      "file": "lesson_plans_v2/Class_2.json",
+      "subjectCount": 3,
+      "chapterCount": 66,
+      "periodCount": 699,
+      "subjects": [
+        {
+          "name": "ଝୁଲଣା-୨ (ଭାଷା ଶିକ୍ଷା)",
+          "chapters": 27,
+          "periods": 378,
+          "bookId": "nep-c2-b1"
+        },
+        {
+          "name": "ଝୁଲଣା-୨ (ପରିବେଶ ଭିତ୍ତିକ ଭାଷା ଶିକ୍ଷା)",
+          "chapters": 27,
+          "periods": 189,
+          "bookId": "nep-c2-b1"
+        },
+        {
+          "name": "ଗଣିତ ଖେଳ (ମଜାରେ ମଜାରେ ଗଣିତ)",
+          "chapters": 12,
+          "periods": 132,
+          "bookId": "nep-c2-b2"
+        }
+      ]
+    },
+    {
+      "id": "Class_3",
+      "label": "Class 3",
+      "odia": "ତୃତୀୟ ଶ୍ରେଣୀ",
+      "stage": "Preparatory",
+      "file": "lesson_plans_v2/Class_3.json",
+      "subjectCount": 6,
+      "chapterCount": 78,
+      "periodCount": 1165,
+      "subjects": [
+        {
+          "name": "ଭାଷା ମହକ (ଓଡ଼ିଆ)",
+          "chapters": 17,
+          "periods": 192,
+          "bookId": "nep-c3-b1"
+        },
+        {
+          "name": "English (Pallavi)",
+          "chapters": 11,
+          "periods": 220,
+          "bookId": "nep-c3-b2"
+        },
+        {
+          "name": "ଗଣିତ ମେଳା",
+          "chapters": 13,
+          "periods": 260,
+          "bookId": "nep-c3-b3"
+        },
+        {
+          "name": "ଆମ ବିଚିତ୍ର ବିଶ୍ଵ (EVS)",
+          "chapters": 12,
+          "periods": 180,
+          "bookId": "nep-c3-b4"
+        },
+        {
+          "name": "ଇନ୍ଦ୍ରଧନୁ (କଳା ଶିକ୍ଷା)",
+          "chapters": 20,
+          "periods": 238,
+          "bookId": "nep-c3-b5"
+        },
+        {
+          "name": "ଖେଳ ଓ ଯୋଗ (ଶାରୀରିକ ଶିକ୍ଷା)",
+          "chapters": 5,
+          "periods": 75,
+          "bookId": "nep-c3-b6"
+        }
+      ]
+    },
+    {
+      "id": "Class_4",
+      "label": "Class 4",
+      "odia": "ଚତୁର୍ଥ ଶ୍ରେଣୀ",
+      "stage": "Preparatory",
+      "file": "lesson_plans_v2/Class_4.json",
+      "subjectCount": 6,
+      "chapterCount": 66,
+      "periodCount": 1280,
+      "subjects": [
+        {
+          "name": "ଭାଷା ମହକ (ଓଡ଼ିଆ)",
+          "chapters": 14,
+          "periods": 278,
+          "bookId": "nep-c4-b1"
+        },
+        {
+          "name": "English (Pallavi)",
+          "chapters": 13,
+          "periods": 260,
+          "bookId": "nep-c4-b2"
+        },
+        {
+          "name": "ଗଣିତ ମେଳା",
+          "chapters": 11,
+          "periods": 220,
+          "bookId": "nep-c4-b3"
+        },
+        {
+          "name": "ଆମ ବିଚିତ୍ର ବିଶ୍ଵ (EVS)",
+          "chapters": 10,
+          "periods": 162,
+          "bookId": "nep-c4-b4"
+        },
+        {
+          "name": "ଇନ୍ଦ୍ରଧନୁ (କଳା ଶିକ୍ଷା)",
+          "chapters": 11,
+          "periods": 220,
+          "bookId": "nep-c4-b5"
+        },
+        {
+          "name": "କ୍ରୀଡ଼ା ଓ ଯୋଗ (ଶାରୀରିକ ଶିକ୍ଷା)",
+          "chapters": 7,
+          "periods": 140,
+          "bookId": "nep-c4-b6"
+        }
+      ]
+    },
+    {
+      "id": "Class_5",
+      "label": "Class 5",
+      "odia": "ପଞ୍ଚମ ଶ୍ରେଣୀ",
+      "stage": "Preparatory",
+      "file": "lesson_plans_v2/Class_5.json",
+      "subjectCount": 6,
+      "chapterCount": 74,
+      "periodCount": 941,
+      "subjects": [
+        {
+          "name": "ଭାଷା ମହକ (ଓଡ଼ିଆ)",
+          "chapters": 10,
+          "periods": 180,
+          "bookId": "nep-c5-b1"
+        },
+        {
+          "name": "English (Pallavi)",
+          "chapters": 14,
+          "periods": 192,
+          "bookId": "nep-c5-b2"
+        },
+        {
+          "name": "ଗଣିତ ମେଳା",
+          "chapters": 14,
+          "periods": 262,
+          "bookId": "nep-c5-b3"
+        },
+        {
+          "name": "ଆମ ବିଚିତ୍ର ବିଶ୍ଵ (EVS)",
+          "chapters": 10,
+          "periods": 155,
+          "bookId": "nep-c5-b4"
+        },
+        {
+          "name": "ନବରସ (କଳା ଶିକ୍ଷା)",
+          "chapters": 19,
+          "periods": 82,
+          "bookId": "nep-c5-b5"
+        },
+        {
+          "name": "ଖେଳ ଓ ଯୋଗ (ଶାରୀରିକ ଶିକ୍ଷା)",
+          "chapters": 7,
+          "periods": 70,
+          "bookId": "nep-c5-b6"
+        }
+      ]
+    },
+    {
+      "id": "Class_6",
+      "label": "Class 6",
+      "odia": "ଷଷ୍ଠ ଶ୍ରେଣୀ",
+      "stage": "Middle",
+      "file": "lesson_plans_v2/Class_6.json",
+      "subjectCount": 10,
+      "chapterCount": 161,
+      "periodCount": 1714,
+      "subjects": [
+        {
+          "name": "ସାହିତ୍ୟ ସୁଧା (ଓଡ଼ିଆ)",
+          "chapters": 28,
+          "periods": 314,
+          "bookId": "nep-c6-b1"
+        },
+        {
+          "name": "Jasmine (English)",
+          "chapters": 16,
+          "periods": 320,
+          "bookId": "nep-c6-b2"
+        },
+        {
+          "name": "ଗଣିତ ପ୍ରକାଶ (ଗଣିତ)",
+          "chapters": 10,
+          "periods": 192,
+          "bookId": "nep-c6-b3"
+        },
+        {
+          "name": "ଜିଜ୍ଞାସା (ବିଜ୍ଞାନ)",
+          "chapters": 22,
+          "periods": 344,
+          "bookId": "nep-c6-b4"
+        },
+        {
+          "name": "ଭାରତ ଓ ଆମ ପୃଥିବୀ (ସାମାଜିକ ବିଜ୍ଞାନ)",
+          "chapters": 8,
+          "periods": 84,
+          "bookId": "nep-c6-b5"
+        },
+        {
+          "name": "हिन्दी कालिका (ହିନ୍ଦୀ)",
+          "chapters": 10,
+          "periods": 63,
+          "bookId": "nep-c6-b6"
+        },
+        {
+          "name": "संस्कृत कालिका (ସଂସ୍କୃତ)",
+          "chapters": 31,
+          "periods": 228,
+          "bookId": "nep-c6-b7"
+        },
+        {
+          "name": "କଳାକୁଞ୍ଜ (କଳା ଶିକ୍ଷା)",
+          "chapters": 22,
+          "periods": 44,
+          "bookId": "nep-c6-b9"
+        },
+        {
+          "name": "କୌଶଳ ବୋଧ (ବୃତ୍ତିଗତ ଶିକ୍ଷା)",
+          "chapters": 5,
+          "periods": 35,
+          "bookId": "nep-c6-b8"
+        },
+        {
+          "name": "ଖେଳ ଶିକ୍ଷା (ଶାରୀରିକ ଶିକ୍ଷା)",
+          "chapters": 9,
+          "periods": 90,
+          "bookId": "nep-c6-b10"
+        }
+      ]
+    },
+    {
+      "id": "Class_7",
+      "label": "Class 7",
+      "odia": "ସପ୍ତମ ଶ୍ରେଣୀ",
+      "stage": "Middle",
+      "file": "lesson_plans_v2/Class_7.json",
+      "subjectCount": 10,
+      "chapterCount": 157,
+      "periodCount": 1550,
+      "subjects": [
+        {
+          "name": "ସାହିତ୍ୟ ସୁମନ (ଓଡ଼ିଆ)",
+          "chapters": 26,
+          "periods": 322,
+          "bookId": "nep-c7-b1"
+        },
+        {
+          "name": "Jasmine (English)",
+          "chapters": 15,
+          "periods": 300,
+          "bookId": "nep-c7-b2"
+        },
+        {
+          "name": "ଗଣିତ ପ୍ରକାଶ (ଗଣିତ)",
+          "chapters": 8,
+          "periods": 192,
+          "bookId": "nep-c7-b3"
+        },
+        {
+          "name": "ଜିଜ୍ଞାସା (ବିଜ୍ଞାନ)",
+          "chapters": 12,
+          "periods": 192,
+          "bookId": "nep-c7-b4"
+        },
+        {
+          "name": "ଭାରତ ଓ ଆମ ପୃଥିବୀ (ସାମାଜିକ ବିଜ୍ଞାନ)",
+          "chapters": 16,
+          "periods": 174,
+          "bookId": "nep-c7-b5"
+        },
+        {
+          "name": "हिन्दी कालिका (ହିନ୍ଦୀ)",
+          "chapters": 12,
+          "periods": 120,
+          "bookId": "nep-c7-b6"
+        },
+        {
+          "name": "संस्कृत कालिका (ସଂସ୍କୃତ)",
+          "chapters": 23,
+          "periods": 89,
+          "bookId": "nep-c7-b7"
+        },
+        {
+          "name": "କଳାକୃତି (କଳା ଶିକ୍ଷା)",
+          "chapters": 20,
+          "periods": 81,
+          "bookId": "nep-c7-b8"
+        },
+        {
+          "name": "କୌଶଳ ବୋଧ (ବୃତ୍ତିଗତ ଶିକ୍ଷା)",
+          "chapters": 14,
+          "periods": 60,
+          "bookId": "nep-c7-b9"
+        },
+        {
+          "name": "ଖେଳ ଶିକ୍ଷା (ଶାରୀରିକ ଶିକ୍ଷା)",
+          "chapters": 11,
+          "periods": 20,
+          "bookId": "nep-c7-b10"
+        }
+      ]
+    },
+    {
+      "id": "Class_8",
+      "label": "Class 8",
+      "odia": "ଅଷ୍ଟମ ଶ୍ରେଣୀ",
+      "stage": "Middle",
+      "file": "lesson_plans_v2/Class_8.json",
+      "subjectCount": 10,
+      "chapterCount": 113,
+      "periodCount": 1481,
+      "subjects": [
+        {
+          "name": "ସାହିତ୍ୟ ସୁରଭି (ଓଡ଼ିଆ)",
+          "chapters": 8,
+          "periods": 164,
+          "bookId": "nep-c8-b6"
+        },
+        {
+          "name": "Jasmine (English)",
+          "chapters": 15,
+          "periods": 300,
+          "bookId": "nep-c8-b1"
+        },
+        {
+          "name": "ଗଣିତ ପ୍ରକାଶ (ଗଣିତ)",
+          "chapters": 7,
+          "periods": 192,
+          "bookId": "nep-c8-b5"
+        },
+        {
+          "name": "ଜିଜ୍ଞାସା (ବିଜ୍ଞାନ)",
+          "chapters": 13,
+          "periods": 189,
+          "bookId": "nep-c8-b9"
+        },
+        {
+          "name": "ଭାରତ ଓ ଆମ ପୃଥିବୀ (ସାମାଜିକ ବିଜ୍ଞାନ)",
+          "chapters": 8,
+          "periods": 176,
+          "bookId": "nep-c8-b10"
+        },
+        {
+          "name": "हिन्दी कालिका (ହିନ୍ଦୀ)",
+          "chapters": 16,
+          "periods": 47,
+          "bookId": "nep-c8-b2"
+        },
+        {
+          "name": "संस्कृत कालिका (ସଂସ୍କୃତ)",
+          "chapters": 14,
+          "periods": 117,
+          "bookId": "nep-c8-b8"
+        },
+        {
+          "name": "କୃତି (କଳା ଶିକ୍ଷା)",
+          "chapters": 19,
+          "periods": 132,
+          "bookId": "nep-c8-b4"
+        },
+        {
+          "name": "କୌଶଳ ବୋଧ (ବୃତ୍ତିଗତ ଶିକ୍ଷା)",
+          "chapters": 6,
+          "periods": 85,
+          "bookId": "nep-c8-b3"
+        },
+        {
+          "name": "ଖେଳ ଶିକ୍ଷା (ଶାରୀରିକ ଶିକ୍ଷା)",
+          "chapters": 7,
+          "periods": 79,
+          "bookId": "nep-c8-b7"
+        }
+      ]
+    }
+  ]
+}

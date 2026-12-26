@@ -529,10 +529,12 @@
     <div id="toast" role="alert"></div>
 
     <script>
-        const DB_BASE_URL = 'https://livequizapp-5e433-default-rtdb.firebaseio.com';
+        const LP_VERSION = '20261227-1';
+        const LP_INDEX_URL = `lesson_plans_v2/index.json?v=${LP_VERSION}`;
 
         let db = {};
-        let indexDb = {};
+        let indexDb = null;
+        let classMetaMap = {};
         let classList = [];
         let currentPeriodIndex = 1;
         let totalPeriods = 6;
@@ -598,13 +600,15 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            fetch(`${DB_BASE_URL}/.json?shallow=true`)
+            fetch(LP_INDEX_URL)
                 .then(r => { if (!r.ok) throw new Error(); return r.json(); })
                 .then(data => {
-                    indexDb = data || {};
-                    classList = Object.keys(indexDb)
-                        .filter(k => /^class/i.test(k) && !/cwsn|scholarship/i.test(k))
-                        .sort(smartSort);
+                    indexDb = data || { classes: [] };
+                    classMetaMap = {};
+                    classList = (indexDb.classes || []).map(c => {
+                        classMetaMap[c.id] = c;
+                        return c.id;
+                    });
 
                     document.getElementById('planDate').valueAsDate = new Date();
                     if (loadPlanFromStorage()) {
@@ -614,7 +618,7 @@
                 })
                 .catch(err => {
                     console.error('Index Load Error:', err);
-                    showToast('Failed to connect to the database. Check your internet and reload.');
+                    showToast('Failed to load lesson plan index. Please reload the page.');
                 });
 
             document.getElementById('profile-modal').addEventListener('click', function (e) {
@@ -628,22 +632,23 @@
             });
         });
 
-        // ================= PROGRESSIVE FIREBASE LOADING =================
+        // ================= OFFLINE-FIRST LESSON PLAN LOADING =================
         async function loadClassChunk(className) {
             if (db[className]) return;
             const loader = document.getElementById('chunk-overlay');
             loader.classList.add('is-active');
 
             try {
-                // Fetches data directly from Firebase based on the exact Class name
-                const res = await fetch(`${DB_BASE_URL}/${encodeURIComponent(className)}.json`);
-                if (!res.ok) throw new Error("Cloud data missing");
+                const meta = classMetaMap[className];
+                const url = (meta && meta.file ? meta.file : `lesson_plans_v2/${encodeURIComponent(className)}.json`) + `?v=${LP_VERSION}`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Class chunk missing");
 
                 const data = await res.json();
                 db[className] = data || {};
             } catch (err) {
                 console.error(err);
-                showToast("Failed to load class syllabus from Cloud.");
+                showToast("Failed to load class lesson plans. Please try again.");
             } finally {
                 loader.classList.remove('is-active');
             }
@@ -904,7 +909,11 @@
             const card = document.getElementById(rowId);
             const cls  = card.querySelector('.sel-class').value;
             const subjectData = db[cls] || {};
-            populateSelect(card.querySelector('.sel-subj'), Object.keys(subjectData).sort(smartSort), 'Select subject…');
+            const meta = classMetaMap[cls];
+            const ordered = (meta && Array.isArray(meta.subjects))
+                ? meta.subjects.map(s => s.name).filter(n => subjectData[n])
+                : Object.keys(subjectData).sort(smartSort);
+            populateSelect(card.querySelector('.sel-subj'), ordered, 'Select subject…');
         }
 
         function updateChapters(rowId) {
