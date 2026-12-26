@@ -80,7 +80,7 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "How do I download a full book or chapter-wise PDF?", "acceptedAnswer": { "@type": "Answer", "text": "Open your class, find the book, and tap Download for the full book PDF or tap Chapters to pick and download individual chapter PDFs. You can also tap the eye icon to read any PDF online." } },
+        { "@type": "Question", "name": "How do I download a full book or chapter-wise PDF?", "acceptedAnswer": { "@type": "Answer", "text": "Open your class, find the book, and tap Download for the full book PDF or tap Chapters to pick and download individual chapter PDFs directly to your device." } },
         { "@type": "Question", "name": "Are the 2026-27 NEP new edition and FLN books included?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Class 1-10 & FLN tab includes Sisu Vatika, Vidya Prabesh, GKA Kit, Class 1-3 FLN workbooks and kits, and all 86 Odia medium books for Class 1 to Class 10 with chapter-wise PDFs for 82 books." } },
         { "@type": "Question", "name": "Where can I find Old Books and D.El.Ed Books?", "acceptedAnswer": { "@type": "Answer", "text": "Use the tabs right under the search bar to switch between Class 1-10 & FLN, Old Books (including Ujjwal, Utthan and Utkarsh), and D.El.Ed Books (1st Year and 2nd Year)." } },
         { "@type": "Question", "name": "Can I save the books I use most?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tap the bookmark icon on any book or PDF and find it quickly under Saved. Your saved list and downloaded checkmarks stay on your own device." } }
@@ -369,7 +369,6 @@
             <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
             <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
             <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
-            <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
             <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></symbol>
             <symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
             <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
@@ -465,7 +464,7 @@
                 <details><summary>How do I download a full book or chapter-wise PDF?</summary><p>Open your class, find the book, and tap Download for the full book PDF — or tap Chapters to choose and download individual chapter PDFs. A green tick shows items you have already downloaded.</p></details>
                 <details><summary>Which editions and collections are available?</summary><p>The Class 1–10 &amp; FLN tab includes Sisu Vatika, Vidya Prabesh, GKA Kit, Class 1–3 FLN workbooks, and all 86 NEP/BSE Odia medium books for Class 1 to Class 10. Old Books (including Ujjwal, Utthan &amp; Utkarsh) and D.El.Ed Books (1st &amp; 2nd Year) have their own tabs above.</p></details>
                 <details><summary>Can I save my favourite books?</summary><p>Yes. Tap the bookmark on any book or PDF, then use the Saved filter. Your saved list stays on your own device.</p></details>
-                <details><summary>The download did not start. What now?</summary><p>Check your browser's Downloads folder or notification bar first. You can also tap the eye icon to open and read the PDF online.</p></details>
+                <details><summary>The download did not start. What now?</summary><p>Check your browser's Downloads folder or notification bar first, and make sure your internet connection is active before tapping Download again.</p></details>
             </div>
         </section>
     </main>
@@ -500,7 +499,6 @@
                 </div>
                 <div class="modal-full-actions">
                     <a class="dl js-dl" id="modalFullDl" href="#" download><svg class="i"><use href="#i-download"/></svg><span class="t">Full PDF</span></a>
-                    <a class="ic" id="modalFullView" href="#" target="_blank" rel="noopener noreferrer" aria-label="Read full book online" title="Read online"><svg class="i"><use href="#i-eye"/></svg></a>
                 </div>
             </div>
             <div class="modal-filter">
@@ -516,7 +514,7 @@
     <script>
     (function () {
         'use strict';
-        var CATALOG_URL = 'odisha_textbooks_catalog.json?v=20261226-2';
+        var CATALOG_URL = 'odisha_textbooks_catalog.json?v=20261226-3';
         var R2_ORIGIN = 'https://pub-e98ab597c90d43c3ae01732915c1bafd.r2.dev';
         var DOWNLOAD_PROXY = 'https://sikhyaksathi-pdf-dl.odiakidsapp.workers.dev';
         var VALID_TABS = ['new', 'old', 'deled'];
@@ -729,7 +727,6 @@
                 dl.dataset.doneId = ctx.fullDoneId || '';
                 dl.dataset.title = ctx.title || '';
                 dl.dataset.filename = fn;
-                $('#modalFullView').href = safePdfUrl(ctx.fullUrl);
             } else {
                 fullBar.hidden = true;
             }
@@ -780,7 +777,6 @@
                 html += '<div class="ch-title">' + escHtml(it.title) + (it.trail ? '<div style="font-size:11.5px;color:var(--muted);font-weight:500;">' + escHtml(it.trail) + '</div>' : '') + '</div>';
                 html += '<div class="ch-actions">';
                 html += '<a class="dl js-dl" href="' + escHtml(dlUrl) + '" download="' + escHtml(fn) + '" data-done-id="' + escHtml(it.id) + '" data-title="' + escHtml(it.title) + '" data-filename="' + escHtml(fn) + '" aria-label="Download ' + escHtml(it.title) + ' PDF"><svg class="i"><use href="#i-download"/></svg><span class="t">PDF</span></a>';
-                html += '<a class="ic" href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer" aria-label="Read ' + escHtml(it.title) + ' online" title="Read online"><svg class="i"><use href="#i-eye"/></svg></a>';
                 html += '<button class="ic fav js-fav" type="button" data-fav-id="' + escHtml(it.id) + '" data-fav-title="' + escHtml(it.title) + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="Save: ' + escHtml(it.title) + '" title="Save"><svg class="i"><use href="#i-bookmark"/></svg></button>';
                 html += '</div></li>';
             });
@@ -821,7 +817,6 @@
                 h += '<button class="ch-btn js-open-chapters" type="button" data-book-id="' + escHtml(book.id) + '" aria-label="View ' + chCount + ' chapters of ' + escHtml(book.title) + '"><svg class="i"><use href="#i-list"/></svg><span class="ct">Chapters (' + chCount + ')</span></button>';
             }
             h += '<a class="dl js-dl" href="' + escHtml(dlUrl) + '" download="' + escHtml(fn) + '" data-done-id="' + escHtml(book.id) + '" data-title="' + escHtml(book.title) + '" data-filename="' + escHtml(fn) + '" aria-label="Download ' + escHtml(book.title) + ' Class ' + escHtml(cls.classNum) + ' full PDF"><svg class="i"><use href="#i-download"/></svg><span class="t">Download</span></a>';
-            h += '<a class="ic" href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer" aria-label="Read ' + escHtml(book.title) + ' online" title="Read online"><svg class="i"><use href="#i-eye"/></svg></a>';
             h += '<button class="ic fav js-fav" type="button" data-fav-id="' + escHtml(book.id) + '" data-fav-title="' + escHtml(book.title + ' (Class ' + cls.classNum + ')') + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="Save: ' + escHtml(book.title) + '" title="Save"><svg class="i"><use href="#i-bookmark"/></svg></button>';
             h += '</div></li>';
             return h;
@@ -844,7 +839,6 @@
             h += '</div>';
             h += '<div class="b-actions">';
             h += '<a class="dl js-dl" href="' + escHtml(dlUrl) + '" download="' + escHtml(fn) + '" data-done-id="' + escHtml(item.id) + '" data-title="' + escHtml(item.title) + '" data-filename="' + escHtml(fn) + '" aria-label="Download ' + escHtml(item.title) + ' PDF"><svg class="i"><use href="#i-download"/></svg><span class="t">Download</span></a>';
-            h += '<a class="ic" href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer" aria-label="Read ' + escHtml(item.title) + ' online" title="Read online"><svg class="i"><use href="#i-eye"/></svg></a>';
             h += '<button class="ic fav js-fav" type="button" data-fav-id="' + escHtml(item.id) + '" data-fav-title="' + escHtml(item.title) + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="Save: ' + escHtml(item.title) + '" title="Save"><svg class="i"><use href="#i-bookmark"/></svg></button>';
             h += '</div></li>';
             return h;
