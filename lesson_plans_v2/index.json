@@ -1,11 +1,11 @@
 {
-  "version": "2026-12-27-2",
-  "generatedAt": "2026-12-26T18:59:50+00:00",
+  "version": "2026-12-27-3",
+  "generatedAt": "2026-12-26T19:32:53+00:00",
   "stats": {
     "classes": 9,
     "subjects": 61,
-    "chapters": 831,
-    "periods": 9939
+    "chapters": 846,
+    "periods": 9974
   },
   "classes": [
     {
@@ -177,13 +177,13 @@
       "stage": "Preparatory",
       "file": "lesson_plans_v2/Class_4.json",
       "subjectCount": 6,
-      "chapterCount": 78,
-      "periodCount": 1350,
+      "chapterCount": 93,
+      "periodCount": 1385,
       "subjects": [
         {
           "name": "ଭାଷା ମହକ (ଓଡ଼ିଆ)",
-          "chapters": 24,
-          "periods": 308,
+          "chapters": 28,
+          "periods": 317,
           "bookId": "nep-c4-b1"
         },
         {
@@ -194,26 +194,26 @@
         },
         {
           "name": "ଗଣିତ ମେଳା",
-          "chapters": 13,
-          "periods": 260,
+          "chapters": 14,
+          "periods": 264,
           "bookId": "nep-c4-b3"
         },
         {
           "name": "ଆମ ବିଚିତ୍ର ବିଶ୍ଵ (EVS)",
-          "chapters": 10,
-          "periods": 162,
+          "chapters": 11,
+          "periods": 166,
           "bookId": "nep-c4-b4"
         },
         {
           "name": "ଇନ୍ଦ୍ରଧନୁ (କଳା ଶିକ୍ଷା)",
-          "chapters": 11,
-          "periods": 220,
+          "chapters": 19,
+          "periods": 235,
           "bookId": "nep-c4-b5"
         },
         {
           "name": "କ୍ରୀଡ଼ା ଓ ଯୋଗ (ଶାରୀରିକ ଶିକ୍ଷା)",
-          "chapters": 7,
-          "periods": 140,
+          "chapters": 8,
+          "periods": 143,
           "bookId": "nep-c4-b6"
         }
       ]
