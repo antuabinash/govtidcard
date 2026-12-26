@@ -1,11 +1,11 @@
 {
-  "version": "2026-12-27-1",
-  "generatedAt": "2026-12-26T18:40:41+00:00",
+  "version": "2026-12-27-2",
+  "generatedAt": "2026-12-26T18:59:50+00:00",
   "stats": {
     "classes": 9,
     "subjects": 61,
-    "chapters": 807,
-    "periods": 9804
+    "chapters": 831,
+    "periods": 9939
   },
   "classes": [
     {
@@ -69,13 +69,13 @@
       "stage": "Foundational",
       "file": "lesson_plans_v2/Class_1.json",
       "subjectCount": 3,
-      "chapterCount": 56,
-      "periodCount": 651,
+      "chapterCount": 63,
+      "periodCount": 673,
       "subjects": [
         {
           "name": "ଝୁଲଣା-୧ (ଭାଷା ଶିକ୍ଷା)",
-          "chapters": 23,
-          "periods": 368,
+          "chapters": 27,
+          "periods": 377,
           "bookId": "nep-c1-b1"
         },
         {
@@ -86,8 +86,8 @@
         },
         {
           "name": "ଗଣିତ ଖେଳ",
-          "chapters": 10,
-          "periods": 99,
+          "chapters": 13,
+          "periods": 112,
           "bookId": "nep-c1-b2"
         }
       ]
@@ -129,13 +129,13 @@
       "stage": "Preparatory",
       "file": "lesson_plans_v2/Class_3.json",
       "subjectCount": 6,
-      "chapterCount": 78,
-      "periodCount": 1165,
+      "chapterCount": 82,
+      "periodCount": 1188,
       "subjects": [
         {
           "name": "ଭାଷା ମହକ (ଓଡ଼ିଆ)",
-          "chapters": 17,
-          "periods": 192,
+          "chapters": 18,
+          "periods": 201,
           "bookId": "nep-c3-b1"
         },
         {
@@ -146,8 +146,8 @@
         },
         {
           "name": "ଗଣିତ ମେଳା",
-          "chapters": 13,
-          "periods": 260,
+          "chapters": 14,
+          "periods": 265,
           "bookId": "nep-c3-b3"
         },
         {
@@ -164,8 +164,8 @@
         },
         {
           "name": "ଖେଳ ଓ ଯୋଗ (ଶାରୀରିକ ଶିକ୍ଷା)",
-          "chapters": 5,
-          "periods": 75,
+          "chapters": 7,
+          "periods": 84,
           "bookId": "nep-c3-b6"
         }
       ]
@@ -177,13 +177,13 @@
       "stage": "Preparatory",
       "file": "lesson_plans_v2/Class_4.json",
       "subjectCount": 6,
-      "chapterCount": 66,
-      "periodCount": 1280,
+      "chapterCount": 78,
+      "periodCount": 1350,
       "subjects": [
         {
           "name": "ଭାଷା ମହକ (ଓଡ଼ିଆ)",
-          "chapters": 14,
-          "periods": 278,
+          "chapters": 24,
+          "periods": 308,
           "bookId": "nep-c4-b1"
         },
         {
@@ -194,8 +194,8 @@
         },
         {
           "name": "ଗଣିତ ମେଳା",
-          "chapters": 11,
-          "periods": 220,
+          "chapters": 13,
+          "periods": 260,
           "bookId": "nep-c4-b3"
         },
         {
@@ -225,8 +225,8 @@
       "stage": "Preparatory",
       "file": "lesson_plans_v2/Class_5.json",
       "subjectCount": 6,
-      "chapterCount": 74,
-      "periodCount": 941,
+      "chapterCount": 75,
+      "periodCount": 961,
       "subjects": [
         {
           "name": "ଭାଷା ମହକ (ଓଡ଼ିଆ)",
@@ -242,8 +242,8 @@
         },
         {
           "name": "ଗଣିତ ମେଳା",
-          "chapters": 14,
-          "periods": 262,
+          "chapters": 15,
+          "periods": 282,
           "bookId": "nep-c5-b3"
         },
         {
