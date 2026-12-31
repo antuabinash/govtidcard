@@ -1,11 +1,11 @@
 {
-  "version": "2026-12-27-4",
-  "generatedAt": "2026-12-26T20:13:12Z",
+  "version": "2026-12-27-5",
+  "generatedAt": "2026-12-31T17:16:22Z",
   "stats": {
     "classes": 9,
     "subjects": 61,
-    "chapters": 845,
-    "periods": 9923
+    "chapters": 865,
+    "periods": 9979
   },
   "classes": [
     {
@@ -21,44 +21,37 @@
         {
           "name": "ଶିଶୁବାଟିକା-୩",
           "chapters": 20,
-          "periods": 199,
-          "bookId": null
+          "periods": 199
         },
         {
           "name": "ଶିଶୁ ବାଟିକା କାର୍ଯ୍ୟପୁସ୍ତିକା (Sisu Vatika Workbook)",
           "chapters": 1,
-          "periods": 109,
-          "bookId": null
+          "periods": 109
         },
         {
           "name": "ଶାରୀରିକ ବିକାଶ",
           "chapters": 3,
-          "periods": 3,
-          "bookId": null
+          "periods": 3
         },
         {
           "name": "ସାମାଜିକ ଓ ଆବେଗିକ ବିକାଶ",
           "chapters": 3,
-          "periods": 3,
-          "bookId": null
+          "periods": 3
         },
         {
           "name": "ବୌଦ୍ଧିକ ବିକାଶ",
           "chapters": 4,
-          "periods": 4,
-          "bookId": null
+          "periods": 4
         },
         {
           "name": "ଭାଷାଗତ ବିକାଶ",
           "chapters": 3,
-          "periods": 3,
-          "bookId": null
+          "periods": 3
         },
         {
           "name": "କଳା, ସୌନ୍ଦର୍ଯ୍ୟ ଓ ସୃଜନାତ୍ମକ ବିକାଶ",
           "chapters": 2,
-          "periods": 2,
-          "bookId": null
+          "periods": 2
         }
       ]
     },
@@ -225,13 +218,13 @@
       "stage": "Preparatory",
       "file": "lesson_plans_v2/Class_5.json",
       "subjectCount": 6,
-      "chapterCount": 75,
-      "periodCount": 949,
+      "chapterCount": 95,
+      "periodCount": 1005,
       "subjects": [
         {
           "name": "ଭାଷା ମହକ (ଓଡ଼ିଆ)",
-          "chapters": 10,
-          "periods": 180,
+          "chapters": 29,
+          "periods": 232,
           "bookId": "nep-c5-b1"
         },
         {
@@ -260,8 +253,8 @@
         },
         {
           "name": "ଖେଳ ଓ ଯୋଗ (ଶାରୀରିକ ଶିକ୍ଷା)",
-          "chapters": 7,
-          "periods": 70,
+          "chapters": 8,
+          "periods": 74,
           "bookId": "nep-c5-b6"
         }
       ]
