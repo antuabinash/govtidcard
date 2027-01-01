@@ -1,11 +1,11 @@
 {
-  "version": "2026-12-27-5",
-  "generatedAt": "2026-12-31T17:16:22Z",
+  "version": "2026-12-27-6",
+  "generatedAt": "2027-01-01T17:11:05Z",
   "stats": {
     "classes": 9,
     "subjects": 61,
-    "chapters": 865,
-    "periods": 9979
+    "chapters": 877,
+    "periods": 10036
   },
   "classes": [
     {
@@ -266,8 +266,8 @@
       "stage": "Middle",
       "file": "lesson_plans_v2/Class_6.json",
       "subjectCount": 10,
-      "chapterCount": 161,
-      "periodCount": 1714,
+      "chapterCount": 169,
+      "periodCount": 1755,
       "subjects": [
         {
           "name": "ସାହିତ୍ୟ ସୁଧା (ଓଡ଼ିଆ)",
@@ -295,8 +295,8 @@
         },
         {
           "name": "ଭାରତ ଓ ଆମ ପୃଥିବୀ (ସାମାଜିକ ବିଜ୍ଞାନ)",
-          "chapters": 8,
-          "periods": 84,
+          "chapters": 15,
+          "periods": 119,
           "bookId": "nep-c6-b5"
         },
         {
@@ -319,8 +319,8 @@
         },
         {
           "name": "କୌଶଳ ବୋଧ (ବୃତ୍ତିଗତ ଶିକ୍ଷା)",
-          "chapters": 5,
-          "periods": 35,
+          "chapters": 6,
+          "periods": 41,
           "bookId": "nep-c6-b8"
         },
         {
@@ -338,8 +338,8 @@
       "stage": "Middle",
       "file": "lesson_plans_v2/Class_7.json",
       "subjectCount": 10,
-      "chapterCount": 157,
-      "periodCount": 1550,
+      "chapterCount": 161,
+      "periodCount": 1566,
       "subjects": [
         {
           "name": "ସାହିତ୍ୟ ସୁମନ (ଓଡ଼ିଆ)",
@@ -367,20 +367,20 @@
         },
         {
           "name": "ଭାରତ ଓ ଆମ ପୃଥିବୀ (ସାମାଜିକ ବିଜ୍ଞାନ)",
-          "chapters": 16,
-          "periods": 174,
+          "chapters": 17,
+          "periods": 180,
           "bookId": "nep-c7-b5"
         },
         {
           "name": "हिन्दी कालिका (ହିନ୍ଦୀ)",
-          "chapters": 12,
-          "periods": 120,
+          "chapters": 14,
+          "periods": 126,
           "bookId": "nep-c7-b6"
         },
         {
           "name": "संस्कृत कालिका (ସଂସ୍କୃତ)",
-          "chapters": 23,
-          "periods": 89,
+          "chapters": 24,
+          "periods": 93,
           "bookId": "nep-c7-b7"
         },
         {
