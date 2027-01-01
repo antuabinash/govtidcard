@@ -1,0 +1,19 @@
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /study-notes-soon.html
+Disallow: /archived-kse-xlefscpra8/
+Disallow: /db_chunks/
+Disallow: /mosanga/
+Disallow: /PrintablePlan.html
+Disallow: /lsplan.html
+Disallow: /newplan.html
+Disallow: /alllo.html
+Disallow: /lodigital.html
+Disallow: /odisha-book-summary.html
+Disallow: /vidual.html
+
+Sitemap: https://sikhyaksathi.in/sitemap.xml
