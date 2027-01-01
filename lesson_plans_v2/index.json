@@ -1,11 +1,11 @@
 {
-  "version": "2026-12-27-6",
-  "generatedAt": "2027-01-01T17:11:05Z",
+  "version": "2026-12-27-7",
+  "generatedAt": "2027-01-01T17:11:27Z",
   "stats": {
     "classes": 9,
     "subjects": 61,
-    "chapters": 877,
-    "periods": 10036
+    "chapters": 890,
+    "periods": 10100
   },
   "classes": [
     {
@@ -410,13 +410,13 @@
       "stage": "Middle",
       "file": "lesson_plans_v2/Class_8.json",
       "subjectCount": 10,
-      "chapterCount": 113,
-      "periodCount": 1481,
+      "chapterCount": 126,
+      "periodCount": 1545,
       "subjects": [
         {
           "name": "ସାହିତ୍ୟ ସୁରଭି (ଓଡ଼ିଆ)",
-          "chapters": 8,
-          "periods": 164,
+          "chapters": 20,
+          "periods": 201,
           "bookId": "nep-c8-b6"
         },
         {
@@ -445,8 +445,8 @@
         },
         {
           "name": "हिन्दी कालिका (ହିନ୍ଦୀ)",
-          "chapters": 16,
-          "periods": 47,
+          "chapters": 17,
+          "periods": 74,
           "bookId": "nep-c8-b2"
         },
         {
