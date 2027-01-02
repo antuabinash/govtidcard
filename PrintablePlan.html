@@ -313,6 +313,17 @@
             .action-bar .btn { padding: 0 10px; font-size: 0.85rem; }
         }
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+        .guide-card { margin-top: 22px; color: var(--muted, #586178); font-size: 0.92rem; line-height: 1.65; }
+        .guide-card h2 { color: var(--text, #12172B); font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
+        .guide-card h3 { color: var(--text, #12172B); font-size: 0.96rem; font-weight: 800; margin: 14px 0 6px; }
+        .guide-card p { margin-bottom: 8px; }
+        .guide-card ol, .guide-card ul { margin: 4px 0 10px 20px; }
+        .guide-card li { margin: 4px 0; }
+        .guide-card strong { color: var(--text, #12172B); }
+        .site-footer { margin: 22px auto 0; max-width: 960px; padding: 18px 18px 110px; border-top: 1px solid var(--line, #E4E8F1); font-size: 0.85rem; color: var(--muted, #586178); }
+        .site-footer .flinks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; }
+        .site-footer .flinks a { color: var(--primary, #2F5BEA); text-decoration: none; font-weight: 600; }
+        .site-footer .flinks a:hover { text-decoration: underline; }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -417,7 +428,40 @@
                 <div id="periods-container"></div>
             </div>
         </div>
+
+        <section class="card no-print guide-card" aria-labelledby="ptGuideHeading">
+            <h2 id="ptGuideHeading">How to Create &amp; Print Odisha Daily / Weekly A4 Lesson Plans</h2>
+            <p>The <strong>Daily Lesson Planner</strong> generates neat, school-ready <strong>A4 landscape Panchapadi lesson plans</strong> for Sisu Vatika and Classes 1 to 8 directly inside your browser. All profile settings and selected periods stay privately in your device's local storage so your next day's plan takes only seconds.</p>
+            <ol>
+                <li><strong>Save your profile once:</strong> Enter your School Name, Teacher Name, and Periods per Day (6 periods fit comfortably on one A4 landscape sheet).</li>
+                <li><strong>Select class, subject, chapter &amp; period:</strong> Open each period tab in the workspace and choose the exact curriculum unit from our offline database of 10,100 periods.</li>
+                <li><strong>Generate Single Day or Auto-Weekly plans:</strong> Use <em>Single Day Plan</em> for one teaching day, or <em>Auto-Weekly Plan</em> to automatically advance across multiple consecutive working days.</li>
+                <li><strong>Choose With or Without Dates:</strong> Toggle dates on or off at any time — both in the builder and inside the live print preview.</li>
+                <li><strong>Tap to edit, print, or share PDF:</strong> Every cell in the preview table is editable before you print cleanly or export a PDF file.</li>
+            </ol>
+
+            <h3>Frequently Asked Questions</h3>
+            <ul>
+                <li><strong>Will this guide or footer appear on my printed lesson plan?</strong> No. Everything outside the A4 lesson plan table is automatically hidden during printing and PDF export.</li>
+                <li><strong>Is my school name or plan uploaded to any server?</strong> No. All details are stored only in your browser's local storage on your own phone or computer.</li>
+                <li><strong>How do I save as PDF on Android or desktop?</strong> Tap <em>Print / Save PDF</em> and choose <em>Save as PDF</em> as your printer destination, with Landscape orientation and A4 paper size selected.</li>
+            </ul>
+            <p>Need to browse individual periods before building a full day's sheet? Visit our <a href="testplan.html">Standard Lesson Plan Browser</a> or return to the <a href="odisha-lesson-plan.html">Lesson Plan Hub</a>.</p>
+        </section>
     </main>
+
+    <footer class="site-footer no-print">
+        <div class="flinks">
+            <a href="./">Home</a>
+            <a href="odisha-lesson-plan.html">Lesson Plans</a>
+            <a href="testplan.html">Standard Browser</a>
+            <a href="about.html">About</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <p>&copy; 2027 Sikhyak Sathi (ଶିକ୍ଷକ ସାଥୀ). An independent portal for teachers of Odisha, not affiliated with the Government of Odisha, SCERT or OSEPA.</p>
+    </footer>
 
     <!-- PREVIEW AREA -->
     <div class="container hidden" id="preview-area" hidden>

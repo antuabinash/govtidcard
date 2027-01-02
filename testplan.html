@@ -147,6 +147,22 @@
 
         .toast { position: fixed; left: 50%; bottom: calc(20px + var(--safe-b)); transform: translate(-50%, 160%); opacity: 0; pointer-events: none; z-index: 12000; background: #1D2338; color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 14px; font-weight: 600; box-shadow: 0 14px 34px rgba(0,0,0,0.35); max-width: calc(100vw - 32px); transition: transform 0.3s cubic-bezier(.2,.8,.2,1), opacity 0.2s; }
         .toast.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+        .guide-section { margin-top: 28px; }
+        .guide-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+        .guide-card h2 { color: var(--text); font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+        .guide-card h3 { color: var(--text); font-size: 15px; font-weight: 800; margin: 14px 0 6px; }
+        .guide-card p { margin-bottom: 8px; }
+        .guide-card ul, .guide-card ol { margin: 4px 0 10px 20px; }
+        .guide-card li { margin: 4px 0; }
+        .guide-card strong { color: var(--text); }
+        .guide-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .guide-links a { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 14px; }
+        .guide-links a:hover { text-decoration: underline; }
+        .site-footer { margin-top: 28px; border-top: 1px solid var(--line); background: var(--surface); padding: 22px 0 calc(24px + env(safe-area-inset-bottom, 0px)); font-size: 13px; color: var(--muted); }
+        .site-footer .flinks { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 8px; }
+        .site-footer .flinks a { color: var(--text); text-decoration: none; font-weight: 600; padding: 4px 0; }
+        .site-footer .flinks a:hover { color: var(--primary); text-decoration: underline; }
+        @media print { .no-print, .guide-section, .site-footer { display: none !important; } }
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
@@ -215,6 +231,46 @@
         <div id="app-content"></div>
         <div id="lesson-plan-viewer" hidden></div>
     </main>
+
+    <section class="wrap guide-section no-print" aria-labelledby="tpGuideTitle">
+        <div class="guide-card">
+            <h2 id="tpGuideTitle">About the Odisha Panchapadi Lesson Plan Browser</h2>
+            <p>This offline-first lesson plan database provides structured, period-by-period teaching plans for <strong>Sisu Vatika and Classes 1 to 8</strong> across Odisha government and aided schools. It covers <strong>61 subjects, 890 chapters, and 10,100 complete periods</strong> aligned with the 2026–27 Odisha SCERT textbooks and competency-based curriculum framework.</p>
+            <p>Each period loads quickly on low-bandwidth mobile connections directly from cached curriculum files, with no sign-up required. Teachers can browse class by class, move between previous and next periods, and copy any lesson plan with one tap for school diaries or sharing.</p>
+
+            <h3>What Every Lesson Plan Includes: The 5 Panchapadi Steps</h3>
+            <p>Every period entry follows the Odisha SCERT / NCF Panchapadi pedagogy structure along with its Curricular Goal (CG), Competency, Learning Outcomes (LO), and suggested Teaching-Learning Materials (TLM):</p>
+            <ol>
+                <li><strong>Adheeti (ଅଧୀତି — Introduction):</strong> Warm-up discussion, prior-knowledge recall, or motivating activity to connect the day's topic with students' daily life.</li>
+                <li><strong>Bodh (ବୋଧ — Concept Exploration):</strong> Guided explanation, reading, demonstration, or concrete examples to build clear conceptual understanding.</li>
+                <li><strong>Abhyas (ଅଭ୍ୟାସ — Guided Practice):</strong> Pair work, blackboard problems, reading drills, or textbook exercises performed with teacher feedback.</li>
+                <li><strong>Prayog (ପ୍ରୟୋଗ — Application):</strong> Independent tasks, creative questions, or real-life problem solving where learners apply the new skill.</li>
+                <li><strong>Prasar (ପ୍ରସାର — Expansion &amp; Closure):</strong> Recap, quick assessment check, home task, or extension activity connecting to future lessons.</li>
+            </ol>
+
+            <h3>Need a Printed Daily or Weekly A4 Register?</h3>
+            <p>If you want to combine up to 6 periods onto a single A4 landscape sheet (with or without dates), edit text inline, and export or share a clean PDF, switch to our Daily Printable Lesson Planner below.</p>
+            <div class="guide-links">
+                <a href="printtest.html">Open Daily Printable A4 Planner &rarr;</a>
+                <a href="odisha-lesson-plan.html">Back to Lesson Plan Hub</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer no-print">
+        <div class="wrap">
+            <div class="flinks">
+                <a href="./">Home</a>
+                <a href="odisha-lesson-plan.html">Lesson Plans</a>
+                <a href="printtest.html">Daily Printable Planner</a>
+                <a href="about.html">About</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p>&copy; 2027 Sikhyak Sathi (ଶିକ୍ଷକ ସାଥୀ). An independent portal for teachers of Odisha, not affiliated with the Government of Odisha, SCERT or OSEPA.</p>
+        </div>
+    </footer>
 
     <div class="overlay" id="chunk-loader" role="status" hidden>
         <div class="spinner"></div>

@@ -5,6 +5,9 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /study-notes-soon.html
+Disallow: /school-prayer-news.html
+Disallow: /sikhya-suchana.html
+Disallow: /useful-educational-apps.html
 Disallow: /archived-kse-xlefscpra8/
 Disallow: /db_chunks/
 Disallow: /mosanga/
@@ -15,5 +18,9 @@ Disallow: /alllo.html
 Disallow: /lodigital.html
 Disallow: /odisha-book-summary.html
 Disallow: /vidual.html
+Disallow: /ccr.html
+Disallow: /ganeshpuja.html
+Disallow: /mrbill.html
+Disallow: /odiakidsapp.html
 
 Sitemap: https://sikhyaksathi.in/sitemap.xml
