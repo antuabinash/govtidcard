@@ -60,6 +60,7 @@
         { "@type": "WebPage", "name": "Odisha Annual Academic Plan, Class 3 to 8", "url": "https://sikhyaksathi.in/odisha-annual-plan.html" },
         { "@type": "WebPage", "name": "Odisha School Holidays List 2027", "url": "https://sikhyaksathi.in/odisha-school-holidays.html" },
         { "@type": "WebPage", "name": "Teacher Leave Application Writer", "url": "https://sikhyaksathi.in/teacher-leave-application.html" },
+        { "@type": "WebPage", "name": "Odisha Elementary Teacher Leave Rules", "url": "https://sikhyaksathi.in/odisha-teacher-leave-rules.html" },
         { "@type": "WebPage", "name": "NEP 2020 Student Age Calculator", "url": "https://sikhyaksathi.in/nep-age-calculator.html" },
         { "@type": "WebPage", "name": "Odisha MDM Ration & Cost Calculator", "url": "https://sikhyaksathi.in/odisha-mdm-calculator.html" },
         { "@type": "WebPage", "name": "Free Text & Image Tools for Teachers (Photo Resizer, Images to PDF, Word Counter)", "url": "https://sikhyaksathi.in/text-image-tools.html" }
@@ -283,12 +284,7 @@
         .card-lg .badge { background: var(--ink); color: #fff; }
 
         .promo { position: relative; margin-top: 30px; padding: 18px 16px 16px; border-radius: 24px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(224, 69, 123, 0.12)); border: 1px solid rgba(245, 158, 11, 0.35); box-shadow: var(--shadow); display: flex; gap: 14px; align-items: center; }
-        .promo-ico { flex: none; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; color: #fff; background: linear-gradient(150deg, #F59E0B, #E0457B); box-shadow: 0 8px 18px rgba(224, 69, 123, 0.28); }
-        .promo-ico { position: relative; overflow: hidden; }
-        .promo-ico svg.i { width: 30px; height: 30px; }
-        .promo-ico img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-        .promo-ico.has-img { background: none; box-shadow: 0 6px 16px rgba(0,0,0,.18); }
-        .promo-ico.has-img svg.i { visibility: hidden; }
+        .promo-img { flex: none; width: 56px; height: 56px; border-radius: 16px; object-fit: cover; display: block; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); background: var(--surface); }
         .promo-body { flex: 1; min-width: 0; padding-right: 22px; }
         .promo-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); }
         .promo h2 { padding-top: 2px; font-size: 16.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.3; margin-top: 1px; }
@@ -299,7 +295,6 @@
         .promo-x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: transparent; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--muted); }
         .promo-x svg.i { width: 18px; height: 18px; }
         .promo-blue { margin-top: 14px; background: linear-gradient(135deg, rgba(47, 91, 234, 0.14), rgba(14, 159, 135, 0.12)); border-color: rgba(47, 91, 234, 0.32); }
-        .promo-blue .promo-ico { background: linear-gradient(150deg, #2F5BEA, #0E9F87); box-shadow: 0 8px 18px rgba(47, 91, 234, 0.25); }
         @media (max-width: 350px) { .promo { flex-direction: column; align-items: flex-start; } .promo-body { padding-right: 0; } .promo-x { top: 8px; } }
         .empty { text-align: center; padding: 44px 20px; margin-top: 24px; background: var(--surface); border: 1px dashed var(--line); border-radius: 20px; }
         .empty .big { font-size: 34px; }
@@ -608,6 +603,15 @@
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
+                <a href="odisha-teacher-leave-rules.html" class="card t-teal" data-title="Leave Rules" data-keywords="odisha elementary teacher leave rules casual cl earned el hpl commuted maternity paternity menstrual junior teacher schematic hrms service code 1966 ଛୁଟି ନିୟମାବଳୀ">
+                    <span class="ico"><svg class="i"><use href="#i-shield"/></svg></span>
+                    <span class="card-body">
+                        <h3>Leave Rules <span class="badge">New</span></h3>
+                        <span class="or" lang="or">ଛୁଟି ନିୟମାବଳୀ</span>
+                        <p>Odisha elementary teacher leave rules.</p>
+                    </span>
+                    <svg class="i chev"><use href="#i-chev"/></svg>
+                </a>
                 <a href="odisha-mdm-calculator.html" class="card t-orange" data-title="MDM Calculator" data-keywords="mdm calculator odisha pm poshan mid day meal rice cost ration">
                     <span class="ico"><svg class="i"><use href="#i-bowl"/></svg></span>
                     <span class="card-body">
@@ -645,7 +649,7 @@
 
         <!-- Own app promos (hidden while searching, dismissible) -->
         <aside class="promo" id="promo" aria-labelledby="promoTitle">
-            <span class="promo-ico" aria-hidden="true"><svg class="i"><use href="#i-smile"/></svg><img src="odia-kidsapp-icon.png" alt="Odia KidsApp logo" width="56" height="56" loading="lazy" decoding="async" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"></span>
+            <img class="promo-img" src="odia-kidsapp-icon.png?v=20270102" alt="Odia KidsApp logo" width="56" height="56" decoding="async">
             <div class="promo-body">
                 <h2 id="promoTitle">Odia KidsApp</h2>
                 <p>A learning app in Odia for children. Share it with your students' families.</p>
@@ -654,7 +658,7 @@
             <button class="promo-x" id="promoClose" type="button" aria-label="Hide this for now"><svg class="i"><use href="#i-x"/></svg></button>
         </aside>
         <aside class="promo promo-blue" id="promoBooks" aria-labelledby="promoBooksTitle">
-            <span class="promo-ico" aria-hidden="true"><svg class="i"><use href="#i-books"/></svg><img src="odisha-allbooks-icon.png" alt="Odisha 1 To 10 All Books logo" width="56" height="56" loading="lazy" decoding="async" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"></span>
+            <img class="promo-img" src="odisha-allbooks-icon.png?v=20270102" alt="Odisha 1 To 10 All Books logo" width="56" height="56" decoding="async">
             <div class="promo-body">
                 <h2 id="promoBooksTitle">Odisha 1 To 10 All Books</h2>
                 <p>All Class 1 to 10 BSE Odisha textbooks in one Android app.</p>
@@ -742,6 +746,7 @@
                         <li><a href="odisha-annual-plan.html">Annual Plan</a></li>
                         <li><a href="odisha-msm-resources.html">MSM Resources</a></li>
                         <li><a href="teacher-leave-application.html">Leave Writer</a></li>
+                        <li><a href="odisha-teacher-leave-rules.html">Leave Rules</a></li>
                         <li><a href="odisha-mdm-calculator.html">MDM Calculator</a></li>
                         <li><a href="nep-age-calculator.html">Age Calculator</a></li>
                         <li><a href="student-id-card.html">Student ID</a></li>

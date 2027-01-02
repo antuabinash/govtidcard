@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sikhya-sathi-cache-v22';
+const CACHE_NAME = 'sikhya-sathi-cache-v23';
 
 // Core files cached for offline use
 const urlsToCache = [
@@ -10,6 +10,9 @@ const urlsToCache = [
   './testplan.html',
   './printtest.html',
   './odisha-school-holidays.html',
+  './odisha-teacher-leave-rules.html',
+  './odia-kidsapp-icon.png?v=20270102',
+  './odisha-allbooks-icon.png?v=20270102',
   './manifest.json',
   './icon.png',
   './lesson_plans_v2/index.json'
