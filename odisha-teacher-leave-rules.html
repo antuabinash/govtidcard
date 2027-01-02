@@ -164,6 +164,7 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .hero > * { position: relative; z-index: 1; }
 .hero h1 { font-size: 23px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.25; }
 .hero p { margin-top: 6px; font-size: 14px; opacity: 0.94; max-width: 680px; }
+.hero .or-sub { margin-top: 6px; font-size: 13.5px; opacity: 0.92; line-height: 1.5; max-width: 720px; }
 .hero-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 44px; padding: 0 16px; border-radius: 14px; background: #fff; color: #0B5347; font-weight: 800; font-size: 14.5px; text-decoration: none; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14); }
 .hero-cta:active { transform: scale(0.97); }
 
@@ -173,6 +174,7 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); }
 .stat b { display: block; font-size: 15.5px; font-weight: 800; color: var(--text); letter-spacing: -0.2px; }
 .stat span { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.stat .or-s { display: block; font-size: 11.5px; color: var(--teal); font-weight: 700; margin-top: 2px; }
 
 /* Search + chips */
 .controls { margin-top: 16px; display: grid; gap: 10px; }
@@ -195,6 +197,9 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .rule-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
 .rule-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .rule-top h2 { font-size: 16.5px; font-weight: 800; letter-spacing: -0.15px; line-height: 1.3; }
+.or-title { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.or-box { background: var(--surface-2); border-left: 3px solid var(--teal); border-radius: 10px; padding: 8px 11px; font-size: 13.2px; color: var(--text); line-height: 1.55; }
+.or-p { margin-top: 6px; font-size: 13.2px; line-height: 1.55; opacity: 0.95; }
 .days-pill { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--teal-soft); color: var(--teal); white-space: nowrap; max-width: 100%; }
 .days-pill.pink { background: var(--pink-soft); color: var(--pink); }
 .days-pill.indigo { background: var(--indigo-soft); color: var(--indigo); }
@@ -309,21 +314,22 @@ details.info-toggle[open] > summary::after { content: "−"; }
   <section class="hero" aria-labelledby="pageTitle">
     <h1 id="pageTitle">Odisha Elementary Teacher Leave Rules</h1>
     <p>Official leave entitlements for Regular Elementary Teachers &amp; Junior Teachers (Schematic) under Odisha Leave Rules, 1966 &amp; Finance / S&amp;ME Dept orders.</p>
-    <a class="hero-cta" href="teacher-leave-application.html"><svg class="i"><use href="#i-pen"/></svg> Write Leave Application &rarr;</a>
+    <p class="or-sub" lang="or">ଓଡ଼ିଶା ପ୍ରାଥମିକ ଶିକ୍ଷକ ଓ କନିଷ୍ଠ ଶିକ୍ଷକ (ସ୍କିମାଟିକ୍) ମାନଙ୍କ ପାଇଁ ସରକାରୀ ଛୁଟି ନିୟମାବଳୀ (ଓଡ଼ିଶା ସର୍ଭିସ୍ କୋଡ୍, ଓଡ଼ିଶା ଲିଭ୍ ରୁଲ୍ସ ୧୯୬୬, ଅର୍ଥ ବିଭାଗ ଓ ବିଦ୍ୟାଳୟ ଓ ଗଣଶିକ୍ଷା ବିଭାଗ ନିର୍ଦ୍ଦେଶନାମା ଅନୁଯାୟୀ)।</p>
+    <a class="hero-cta" href="teacher-leave-application.html"><svg class="i"><use href="#i-pen"/></svg> Write Leave Application &middot; ଛୁଟି ଦରଖାସ୍ତ &rarr;</a>
   </section>
 
   <section class="stats" aria-label="Quick summary">
-    <div class="stat"><b>10 + 5 Special</b><span>Regular CL / year</span></div>
-    <div class="stat"><b>12 / yr (1/mo)</b><span>Women Addl. CL (&le;55 yrs)</span></div>
-    <div class="stat"><b>~10 / yr &middot; Max 300</b><span>Vacation Dept EL</span></div>
-    <div class="stat"><b>15 CL &middot; 6 mo ML</b><span>Junior Teacher (Schematic)</span></div>
+    <div class="stat"><b>10 + 5 Special</b><span>Regular CL / year</span><span class="or-s" lang="or">ନିୟମିତ ଆକସ୍ମିକ ଛୁଟି</span></div>
+    <div class="stat"><b>12 / yr (1/mo)</b><span>Women Addl. CL (&le;55 yrs)</span><span class="or-s" lang="or">ମହିଳା ଅତିରିକ୍ତ ଛୁଟି</span></div>
+    <div class="stat"><b>~10 / yr &middot; Max 300</b><span>Vacation Dept EL</span><span class="or-s" lang="or">ଅର୍ଜିତ ଛୁଟି (EL)</span></div>
+    <div class="stat"><b>15 CL &middot; 6 mo ML</b><span>Junior Teacher (Schematic)</span><span class="or-s" lang="or">କନିଷ୍ଠ ଶିକ୍ଷକ (ସ୍କିମାଟିକ୍)</span></div>
   </section>
 
   <section class="controls" aria-label="Search and filter leave rules">
     <div class="search" role="search">
       <label for="searchInput" class="sr-only">Search leave rules</label>
       <svg class="i s-ico"><use href="#i-search"/></svg>
-      <input type="search" id="searchInput" placeholder="Search CL, EL, maternity, menstrual, junior teacher, HRMS…" autocomplete="off" spellcheck="false">
+      <input type="search" id="searchInput" placeholder="Search CL, EL, maternity, menstrual, ଆକସ୍ମିକ, ମାତୃତ୍ୱ, କନିଷ୍ଠ…" autocomplete="off" spellcheck="false">
       <button class="s-clr" id="searchClear" type="button" aria-label="Clear search" hidden><svg class="i" style="width:17px;height:17px"><use href="#i-x"/></svg></button>
     </div>
     <div class="chips" id="filterChips" role="group" aria-label="Filter by category">
@@ -339,7 +345,10 @@ details.info-toggle[open] > summary::after { content: "−"; }
   <section class="rules-grid" id="rulesGrid" aria-label="Leave rule cards">
     <article class="rule-card" data-cats="regular">
       <div class="rule-top">
-        <h2>1. Casual Leave (CL)</h2>
+        <div>
+          <h2>1. Casual Leave (CL)</h2>
+          <span class="or-title" lang="or">ଆକସ୍ମିକ ଛୁଟି</span>
+        </div>
         <span class="days-pill">10 days / year</span>
       </div>
       <ul>
@@ -348,6 +357,7 @@ details.info-toggle[open] > summary::after { content: "−"; }
         <li>Sundays &amp; public holidays prefixed, suffixed, or intervening are <strong>not counted</strong>.</li>
         <li>Proportionate quota applies for mid-year joiners; not a matter of right.</li>
       </ul>
+      <div class="or-box" lang="or">ବର୍ଷକୁ ୧୦ ଦିନ ଆକସ୍ମିକ ଛୁଟି ମିଳେ। ଏହା ଜମା ହୁଏ ନାହିଁ (୩୧ ଡିସେମ୍ବରରେ ସମାପ୍ତ)। ସାଧାରଣତଃ ଏକାବେଳେ ୫ ଦିନ ପର୍ଯ୍ୟନ୍ତ ନିଆଯାଇପାରିବ। ଛୁଟି ଆଗ, ପଛ କିମ୍ବା ମଝିରେ ପଡ଼ୁଥିବା ରବିବାର ଓ ସରକାରୀ ଛୁଟି ଗଣାଯାଏ ନାହିଁ। ବର୍ଷ ମଝିରେ ଯୋଗ ଦେଇଥିଲେ ଆନୁପାତିକ ଛୁଟି ମିଳେ; ଏହା ଅଧିକାର ଭାବେ ଦାବି କରାଯାଇପାରିବ ନାହିଁ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> Headmaster (routing) / BEO</span>
         <span><strong>Ref:</strong> Odisha Service Code</span>
@@ -357,7 +367,10 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="regular medical">
       <div class="rule-top">
-        <h2>2. Special Casual Leave (Special CL)</h2>
+        <div>
+          <h2>2. Special Casual Leave (Special CL)</h2>
+          <span class="or-title" lang="or">ବିଶେଷ ଆକସ୍ମିକ ଛୁଟି</span>
+        </div>
         <span class="days-pill indigo">5 days / year</span>
       </div>
       <ul>
@@ -365,6 +378,7 @@ details.info-toggle[open] > summary::after { content: "−"; }
         <li>Total continuous absence combining CL and Special CL is subject to the prescribed cap.</li>
         <li>Unused days lapse at the end of the calendar year.</li>
       </ul>
+      <div class="or-box" lang="or">ନିୟମିତ ୧୦ ଦିନ ଆକସ୍ମିକ ଛୁଟି ବ୍ୟତୀତ ବର୍ଷକୁ ୫ ଦିନ ବିଶେଷ ଆକସ୍ମିକ ଛୁଟି ଅନୁମୋଦିତ କାର୍ଯ୍ୟ (ଅନୁଷ୍ଠାନିକ/ପ୍ରଶାସନିକ ଦାୟିତ୍ୱ, ପରିବାର କଲ୍ୟାଣ, କ୍ରୀଡ଼ା ଇତ୍ୟାଦି) ପାଇଁ ମିଳେ। CL ଓ ବିଶେଷ CL ମିଶାଇ ଲଗାତାର ଅନୁପସ୍ଥିତିର ସୀମା ନିୟମ ଅନୁଯାୟୀ ରହିବ ଓ ଅବ୍ୟବହୃତ ଛୁଟି ବର୍ଷ ଶେଷରେ ସମାପ୍ତ ହୁଏ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> BEO (via HM)</span>
         <span><strong>Ref:</strong> Odisha Service Code &amp; State Govt Orders</span>
@@ -374,7 +388,10 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="regular women">
       <div class="rule-top">
-        <h2>3. Additional CL (Menstrual Leave)</h2>
+        <div>
+          <h2>3. Additional CL (Menstrual Leave)</h2>
+          <span class="or-title" lang="or">ମହିଳାଙ୍କ ପାଇଁ ଅତିରିକ୍ତ ଆକସ୍ମିକ ଛୁଟି (ଋତୁସ୍ରାବ ଛୁଟି)</span>
+        </div>
         <span class="days-pill pink">12 days / yr (1/mo)</span>
       </div>
       <ul>
@@ -382,6 +399,7 @@ details.info-toggle[open] > summary::after { content: "−"; }
         <li>Over and above regular 10 CL + 5 Special CL.</li>
         <li>Must be availed <strong>within the same month</strong>; unused day lapses and <strong>cannot be carried forward</strong>.</li>
       </ul>
+      <div class="or-box" lang="or">୫୫ ବର୍ଷ ବୟସ ପର୍ଯ୍ୟନ୍ତ ମହିଳା ରାଜ୍ୟ ସରକାରୀ କର୍ମଚାରୀଙ୍କ ପାଇଁ ନିୟମିତ ୧୦ CL + ୫ ବିଶେଷ CL ବ୍ୟତୀତ ବର୍ଷକୁ ୧୨ ଦିନ (ମାସକୁ ୧ ଦିନ) ଅତିରିକ୍ତ ଛୁଟି ମିଳେ। ଏହା ସେହି ମାସ ଭିତରେ ନେବାକୁ ହେବ; ପରବର୍ତ୍ତୀ ମାସକୁ ସ୍ଥାନାନ୍ତର (carry forward) ହୁଏ ନାହିଁ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> HM / BEO</span>
         <span><strong>Ref:</strong> Finance Dept O.M. No. 30993/F (FIN-CS2-LV-0021-2024) dt. 11.11.2024</span>
@@ -391,7 +409,10 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="regular">
       <div class="rule-top">
-        <h2>4. Earned Leave (EL) &mdash; Vacation Dept</h2>
+        <div>
+          <h2>4. Earned Leave (EL) &mdash; Vacation Dept</h2>
+          <span class="or-title" lang="or">ଅର୍ଜିତ ଛୁଟି (ଅବକାଶ ବିଭାଗ)</span>
+        </div>
         <span class="days-pill">~10 days / yr &middot; Max 300</span>
       </div>
       <ul>
@@ -400,6 +421,7 @@ details.info-toggle[open] > summary::after { content: "−"; }
         <li>Proportionate reduction if prevented from availing part or full vacation by official order.</li>
         <li>Maximum accumulation is <strong>300 days</strong> (encashable on retirement/superannuation).</li>
       </ul>
+      <div class="or-box" lang="or">ପ୍ରାଥମିକ ଶିକ୍ଷକମାନେ ଅବକାଶ ବିଭାଗ (Vacation Department) ଅନ୍ତର୍ଭୁକ୍ତ। ସମ୍ପୂର୍ଣ୍ଣ ବିଦ୍ୟାଳୟ ଛୁଟି ଭୋଗ କଲେ ସାଧାରଣ ଅର୍ଜିତ ଛୁଟି (~୩୦ ଦିନ/ବର୍ଷ) ରୁ ୨୦ ଦିନ କମି ବର୍ଷକୁ ପ୍ରାୟ ୧୦ ଦିନ ମିଳେ। ସରକାରୀ ଆଦେଶରେ ଛୁଟି ଭୋଗ କରିନପାରିଲେ ଆନୁପାତିକ ଛୁଟି ଜମା ହୁଏ। ସର୍ବାଧିକ ୩୦୦ ଦିନ ଜମା ହୋଇପାରିବ ଓ ଅବସର ସମୟରେ ନଗଦ ଅର୍ଥ (encashment) ମିଳିବ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> BEO (via HRMS Odisha)</span>
         <span><strong>Ref:</strong> Orissa Leave Rules, 1966 (Vacation Dept) &amp; Finance Dept Amendments</span>
@@ -409,7 +431,10 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="regular medical">
       <div class="rule-top">
-        <h2>5. Half Pay Leave (HPL)</h2>
+        <div>
+          <h2>5. Half Pay Leave (HPL)</h2>
+          <span class="or-title" lang="or">ଅର୍ଦ୍ଧ ବେତନ ଛୁଟି</span>
+        </div>
         <span class="days-pill indigo">20 days / year</span>
       </div>
       <ul>
@@ -417,6 +442,7 @@ details.info-toggle[open] > summary::after { content: "−"; }
         <li>Admissible on Medical Certificate or private affairs without exhausting EL first.</li>
         <li><strong>No maximum career ceiling</strong> on HPL accumulation.</li>
       </ul>
+      <div class="or-box" lang="or">ପ୍ରତି ସମ୍ପୂର୍ଣ୍ଣ ଚାକିରି ବର୍ଷ ପାଇଁ ୨୦ ଦିନ (ପ୍ରତି ଛଅ ମାସରେ ୧୦ ଦିନ) ଅର୍ଦ୍ଧ ବେତନ ଛୁଟି ଜମା ହୁଏ। EL ସାରି ନ ଥାଇ ମଧ୍ୟ ଡାକ୍ତରୀ ପ୍ରମାଣପତ୍ର କିମ୍ବା ବ୍ୟକ୍ତିଗତ କାରଣରେ ଏହା ନିଆଯାଇପାରିବ। ଏହାର ଜମା ହେବାର କୌଣସି ସର୍ବାଧିକ ସୀମା ନାହିଁ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> BEO (via HRMS Odisha)</span>
         <span><strong>Ref:</strong> Orissa Leave Rules, 1966</span>
@@ -426,7 +452,10 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="regular medical">
       <div class="rule-top">
-        <h2>6. Commuted Leave (Medical)</h2>
+        <div>
+          <h2>6. Commuted Leave (Medical)</h2>
+          <span class="or-title" lang="or">ରୂପାନ୍ତରିତ ଛୁଟି (ଚିକିତ୍ସା)</span>
+        </div>
         <span class="days-pill indigo">Max 240 days (2&times; HPL)</span>
       </div>
       <ul>
@@ -434,6 +463,7 @@ details.info-toggle[open] > summary::after { content: "−"; }
         <li><strong>Medical Certificate is mandatory.</strong></li>
         <li>Total combined <strong>EL + Commuted Leave</strong> cannot exceed 240 days at a time.</li>
       </ul>
+      <div class="or-box" lang="or">ସ୍ଥାୟୀ ଶିକ୍ଷକମାନେ ଡାକ୍ତରୀ ପ୍ରମାଣପତ୍ର ସହିତ HPL ରୁ ୨:୧ ଅନୁପାତରେ (ଯଥା ୧୫ ଦିନ ରୂପାନ୍ତରିତ ଛୁଟି ପାଇଁ ୩୦ ଦିନ HPL କଟିବ) ପୂର୍ଣ୍ଣ ବେତନ ଚିକିତ୍ସା ଛୁଟି ନେଇପାରିବେ। ସମଗ୍ର ଚାକିରି କାଳରେ ସର୍ବାଧିକ ୨୪୦ ଦିନ ଓ ଏକାବେଳେ EL + Commuted Leave ମିଶାଇ ୨୪୦ ଦିନରୁ ଅଧିକ ହୋଇପାରିବ ନାହିଁ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> BEO / DEO (for long duration) via HRMS</span>
         <span><strong>Ref:</strong> Rule 9(3), Orissa Leave Rules, 1966</span>
@@ -443,7 +473,10 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="regular junior women">
       <div class="rule-top">
-        <h2>7. Maternity Leave</h2>
+        <div>
+          <h2>7. Maternity Leave</h2>
+          <span class="or-title" lang="or">ମାତୃତ୍ୱ ଛୁଟି</span>
+        </div>
         <span class="days-pill pink">180 days (Full Pay)</span>
       </div>
       <ul>
@@ -451,6 +484,7 @@ details.info-toggle[open] > summary::after { content: "−"; }
         <li><strong>Not debited</strong> from regular leave account; carries full pay.</li>
         <li>Must be sanctioned <strong>before</strong> proceeding on leave to prevent salary interruption.</li>
       </ul>
+      <div class="or-box" lang="or">୨ ଜଣରୁ କମ୍ ଜୀବିତ ସନ୍ତାନ ଥିବା ମହିଳା ସରକାରୀ ଓ ଯୋଗ୍ୟ ଚୁକ୍ତିଭିତ୍ତିକ ଶିକ୍ଷୟିତ୍ରୀଙ୍କୁ ପୂର୍ଣ୍ଣ ବେତନରେ ୧୮୦ ଦିନ ମାତୃତ୍ୱ ଛୁଟି ମିଳେ। ଏହା ନିୟମିତ ଛୁଟି ଖାତାରୁ କଟେ ନାହିଁ। ଦରମା ବନ୍ଦ ନ ହେବାକୁ ଛୁଟିରେ ଯିବା ପୂର୍ବରୁ ଅନୁମୋଦନ (sanction) କରାଇ ନେବା ଆବଶ୍ୟକ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> BEO (via HRMS)</span>
         <span><strong>Ref:</strong> Rule 194(b) OSC; FD O.M. No. 51856/F (07.12.2011), 22188/F (10.08.2016), 37478/F (01.12.2018)</span>
@@ -460,7 +494,10 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="regular women medical">
       <div class="rule-top">
-        <h2>8. Miscarriage / Abortion Leave</h2>
+        <div>
+          <h2>8. Miscarriage / Abortion Leave</h2>
+          <span class="or-title" lang="or">ଗର୍ଭପାତ ଛୁଟି</span>
+        </div>
         <span class="days-pill pink">Up to 6 wks (42 days)</span>
       </div>
       <ul>
@@ -468,6 +505,7 @@ details.info-toggle[open] > summary::after { content: "−"; }
         <li>Admissible <strong>irrespective of number of surviving children</strong>; not debited from leave account.</li>
         <li><em>Note:</em> Odisha rules cap this at <strong>6 weeks (42 days)</strong>, not the Central 45-day limit.</li>
       </ul>
+      <div class="or-box" lang="or">ପଞ୍ଜୀକୃତ ଡାକ୍ତରଙ୍କ ପ୍ରମାଣପତ୍ର ସହିତ ଗର୍ଭପାତ କ୍ଷେତ୍ରରେ ସର୍ବାଧିକ ୬ ସପ୍ତାହ (୪୨ ଦିନ) ପୂର୍ଣ୍ଣ ବେତନ ଛୁଟି ମିଳେ। ଏଥିରେ ସନ୍ତାନ ସଂଖ୍ୟାର କୌଣସି ବାଧା ନାହିଁ ଓ ଛୁଟି ଖାତାରୁ କଟେ ନାହିଁ। (ଟିପ୍ପଣୀ: ଓଡ଼ିଶା ନିୟମରେ ଏହା ୪୨ ଦିନ, କେନ୍ଦ୍ରର ୪୫ ଦିନ ନୁହେଁ।)</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> BEO (via HRMS)</span>
         <span><strong>Ref:</strong> Rule 194, Odisha Service Code &amp; Finance Dept O.M. No. 63452/F dt. 13.12.1977</span>
@@ -477,13 +515,17 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="regular women">
       <div class="rule-top">
-        <h2>9. Paternity Leave</h2>
+        <div>
+          <h2>9. Paternity Leave</h2>
+          <span class="or-title" lang="or">ପିତୃତ୍ୱ ଛୁଟି</span>
+        </div>
         <span class="days-pill pink">15 days (Full Pay)</span>
       </div>
       <ul>
         <li>For <strong>male State Government employees</strong> with fewer than 2 surviving children during the confinement of his wife.</li>
         <li>Carries full pay and is <strong>not debited</strong> from the regular leave account.</li>
       </ul>
+      <div class="or-box" lang="or">୨ ଜଣରୁ କମ୍ ଜୀବିତ ସନ୍ତାନ ଥିବା ପୁରୁଷ ରାଜ୍ୟ ସରକାରୀ ଶିକ୍ଷକଙ୍କୁ ପତ୍ନୀଙ୍କ ପ୍ରସବ ସମୟରେ ପୂର୍ଣ୍ଣ ବେତନରେ ୧୫ ଦିନ ପିତୃତ୍ୱ ଛୁଟି ମିଳେ। ଏହା ନିୟମିତ ଛୁଟି ଖାତାରୁ କଟେ ନାହିଁ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> BEO (via HRMS)</span>
         <span><strong>Ref:</strong> Finance Dept O.M. No. 51861/F dt. 07.12.2011</span>
@@ -493,13 +535,17 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="regular women">
       <div class="rule-top">
-        <h2>10. Child Adoption Leave</h2>
+        <div>
+          <h2>10. Child Adoption Leave</h2>
+          <span class="or-title" lang="or">ସନ୍ତାନ ପୋଷ୍ୟ ଗ୍ରହଣ ଛୁଟି</span>
+        </div>
         <span class="days-pill pink">180 days (Full Pay)</span>
       </div>
       <ul>
         <li>For female State Government employees legally adopting a child <strong>below 1 year of age</strong>.</li>
         <li>Valid legal adoption deed is required; <strong>not debited</strong> from regular leave account.</li>
       </ul>
+      <div class="or-box" lang="or">୧ ବର୍ଷରୁ କମ୍ ବୟସର ଶିଶୁକୁ ଆଇନଗତ ଭାବେ ପୋଷ୍ୟ ଗ୍ରହଣ କଲେ ମହିଳା ରାଜ୍ୟ ସରକାରୀ କର୍ମଚାରୀଙ୍କୁ ୧୮୦ ଦିନ ପୂର୍ଣ୍ଣ ବେତନ ଛୁଟି ମିଳେ। ବୈଧ ପୋଷ୍ୟ ଗ୍ରହଣ ଦଲିଲ୍ ଆବଶ୍ୟକ; ଏହା ନିୟମିତ ଛୁଟି ଖାତାରୁ କଟେ ନାହିଁ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> BEO / DEO (via HRMS)</span>
         <span><strong>Ref:</strong> Odisha Finance Dept Orders</span>
@@ -509,13 +555,17 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="regular medical">
       <div class="rule-top">
-        <h2>11. Leave Not Due (LND) &amp; Extraordinary Leave (EOL)</h2>
+        <div>
+          <h2>11. Leave Not Due (LND) &amp; Extraordinary Leave (EOL)</h2>
+          <span class="or-title" lang="or">ଅଦେୟ ଛୁଟି (LND) ଓ ଅସାଧାରଣ ବିନା ବେତନ ଛୁଟି (EOL)</span>
+        </div>
         <span class="days-pill amber">LND: 360d &middot; EOL: LWP</span>
       </div>
       <ul>
         <li><strong>LND (Rule 10):</strong> Permanent staff with 0 HPL balance may get up to <strong>360 days in service</strong> on MC (90 days at a time / 180 total without MC), debited against future HPL.</li>
         <li><strong>EOL (Rule 13):</strong> Leave without pay when no other leave is due. For temporary/non-permanent staff: 2 months normally, 4 months with MC, or <strong>180 days</strong> for specified serious illness.</li>
       </ul>
+      <div class="or-box" lang="or"><strong>LND (ନିୟମ ୧୦):</strong> HPL ବାକି ନଥିଲେ ସ୍ଥାୟୀ କର୍ମଚାରୀଙ୍କୁ ଡାକ୍ତରୀ ପ୍ରମାଣପତ୍ରରେ ସମଗ୍ର ଚାକିରି କାଳରେ ୩୬୦ ଦିନ (ବିନା MC ରେ ଏକାବେଳେ ୯୦ / ମୋଟ୍ ୧୮୦ ଦିନ) ଅଗ୍ରିମ ଛୁଟି ମିଳେ, ଯାହା ଭବିଷ୍ୟତ HPL ରୁ କଟେ। <strong>EOL (ନିୟମ ୧୩):</strong> ଅନ୍ୟ କୌଣସି ଛୁଟି ବାକି ନଥିଲେ ବିନା ବେତନ ଛୁଟି; ଅସ୍ଥାୟୀ କର୍ମଚାରୀଙ୍କ ପାଇଁ ସାଧାରଣତଃ ୨ ମାସ, MC ସହିତ ୪ ମାସ କିମ୍ବା ନିର୍ଦ୍ଦିଷ୍ଟ ଗୁରୁତର ରୋଗ ପାଇଁ ୧୮୦ ଦିନ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> BEO / DEO</span>
         <span><strong>Ref:</strong> Rules 10 &amp; 13, Orissa Leave Rules, 1966</span>
@@ -525,7 +575,10 @@ details.info-toggle[open] > summary::after { content: "−"; }
 
     <article class="rule-card" data-cats="junior">
       <div class="rule-top">
-        <h2>12. Junior Teacher (Schematic) Rules</h2>
+        <div>
+          <h2>12. Junior Teacher (Schematic) Rules</h2>
+          <span class="or-title" lang="or">କନିଷ୍ଠ ଶିକ୍ଷକ (ସ୍କିମାଟିକ୍) ଛୁଟି ନିୟମ</span>
+        </div>
         <span class="days-pill">15 CL &middot; 6 mo ML</span>
       </div>
       <ul>
@@ -533,6 +586,7 @@ details.info-toggle[open] > summary::after { content: "−"; }
         <li><strong>Maternity Leave:</strong> Up to <strong>6 months</strong> for female teachers with fewer than 2 surviving children; renew annual contract immediately on joining if due during leave.</li>
         <li>Permitted absence beyond 15 CL deducts consolidated remuneration proportionately; unauthorized absence &gt;30 days beyond 15 CL extends qualifying service equivalently.</li>
       </ul>
+      <div class="or-box" lang="or">ବର୍ଷକୁ <strong>୧୫ ଦିନ ଆକସ୍ମିକ ଛୁଟି (CL)</strong> ମିଳେ (EL, HPL କିମ୍ବା Commuted Leave ମିଳେ ନାହିଁ)। ୨ ଜଣରୁ କମ୍ ଜୀବିତ ସନ୍ତାନ ଥିବା ମହିଳା କନିଷ୍ଠ ଶିକ୍ଷୟିତ୍ରୀଙ୍କୁ <strong>୬ ମାସ ମାତୃତ୍ୱ ଛୁଟି</strong> ମିଳେ; ଛୁଟି ସମୟରେ ବାର୍ଷିକ ଚୁକ୍ତି ନବୀକରଣ ପଡ଼ିଲେ ଯୋଗଦେବା ମାତ୍ରେ ନବୀକରଣ କରିବେ। ୧୫ CL ରୁ ଅଧିକ ଅନୁମତିପ୍ରାପ୍ତ ଅନୁପସ୍ଥିତିରେ ଆନୁପାତିକ ପାରିଶ୍ରମିକ କଟିବ ଓ ୩୦ ଦିନରୁ ଅଧିକ ଅନାଧିକୃତ ଅନୁପସ୍ଥିତି ଚାକିରି ଅବଧିରେ ଯୋଡ଼ାଯିବ।</div>
       <div class="rule-foot">
         <span><strong>Authority:</strong> HM / BEO</span>
         <span><strong>Ref:</strong> S&amp;ME Dept Resolution No. 20336/SME dt. 22.08.2023</span>
@@ -552,27 +606,31 @@ details.info-toggle[open] > summary::after { content: "−"; }
     <div>
       <h2 id="cclTitle">Is 730-day Child Care Leave (CCL) applicable to Odisha Elementary Teachers?</h2>
       <p><strong>No.</strong> The 730-day Child Care Leave under CCS (Leave) Rules Rule 43-C applies to <strong>Central Government employees</strong> and is <strong>not adopted</strong> under the Odisha Service Code for regular Odisha State teachers.</p>
+      <p class="or-p" lang="or"><strong>ନା।</strong> ୭୩୦ ଦିନର ଶିଶୁ ଯତ୍ନ ଛୁଟି (Child Care Leave - CCL) କେବଳ କେନ୍ଦ୍ର ସରକାରୀ କର୍ମଚାରୀଙ୍କ ପାଇଁ (CCS Rule 43-C) ଲାଗୁ। ଏହା ଓଡ଼ିଶା ସର୍ଭିସ୍ କୋଡ୍ ଅଧୀନରେ ନିୟମିତ ଓଡ଼ିଶା ରାଜ୍ୟ ଶିକ୍ଷକଙ୍କ ପାଇଁ ଲାଗୁ ହୋଇନାହିଁ।</p>
     </div>
   </aside>
 
   <section class="workflow" aria-labelledby="wfTitle">
     <h2 id="wfTitle">Sanctioning Authority &amp; e-HRMS Workflow</h2>
-    <p class="wf-sub">How elementary teacher leave applications move in Odisha schools.</p>
+    <p class="wf-sub">How elementary teacher leave applications move in Odisha schools. <span lang="or">(ଛୁଟି ମଞ୍ଜୁରୀ ପ୍ରକ୍ରିୟା)</span></p>
     <div class="wf-steps">
       <div class="wf-step">
         <span class="wf-num">1</span>
         <h3>Headmaster (HM)</h3>
         <p>Local verification, short CL tracking, and forwarding of leave applications for Assistant Teachers.</p>
+        <p class="or-p" lang="or"><strong>ପ୍ରଧାନ ଶିକ୍ଷକ (HM):</strong> ସହକାରୀ ଶିକ୍ଷକଙ୍କ ଛୁଟି ଆବେଦନର ଯାଞ୍ଚ, ସ୍ୱଳ୍ପ CL ହିସାବ ଓ ଆଗକୁ ପଠାଇବା।</p>
       </div>
       <div class="wf-step">
         <span class="wf-num">2</span>
         <h3>Block Education Officer (BEO)</h3>
         <p>Primary sanctioning authority on <strong>HRMS Odisha</strong> (<code>hrmsodisha.gov.in</code>) for Assistant Teachers &amp; Elementary Headmasters (CL, EL, HPL, Commuted, Maternity, Paternity).</p>
+        <p class="or-p" lang="or"><strong>ଗୋଷ୍ଠୀ ଶିକ୍ଷା ଅଧିକାରୀ (BEO):</strong> <strong>HRMS Odisha</strong> ପୋର୍ଟାଲ୍‌ରେ ସହକାରୀ ଶିକ୍ଷକ ଓ ପ୍ରଧାନ ଶିକ୍ଷକଙ୍କ ମୁଖ୍ୟ ଛୁଟି ମଞ୍ଜୁରୀ ଅଧିକାରୀ।</p>
       </div>
       <div class="wf-step">
         <span class="wf-num">3</span>
         <h3>District Education Officer (DEO)</h3>
         <p>Sanctioning / higher authority for extended medical leave, Extraordinary Leave (EOL), or cases exceeding the BEO&rsquo;s delegated limit.</p>
+        <p class="or-p" lang="or"><strong>ଜିଲ୍ଲା ଶିକ୍ଷା ଅଧିକାରୀ (DEO):</strong> ଦୀର୍ଘକାଳୀନ ଚିକିତ୍ସା ଛୁଟି, EOL କିମ୍ବା BEO ଙ୍କ ସୀମାରୁ ଅଧିକ ଛୁଟିର ମଞ୍ଜୁରୀ ଅଧିକାରୀ।</p>
       </div>
     </div>
   </section>
@@ -597,22 +655,27 @@ details.info-toggle[open] > summary::after { content: "−"; }
         <details>
           <summary>How many Casual Leaves do regular Odisha elementary teachers get?</summary>
           <p>Regular Odisha State Government teachers receive 10 days of Casual Leave plus 5 days of Special Casual Leave per calendar year. Female employees up to age 55 additionally receive 12 days of Additional Casual Leave (1 day per month, non-accumulative) under Finance Dept O.M. No. 30993/F dt. 11.11.2024.</p>
+          <p class="or-p" lang="or">ନିୟମିତ ଶିକ୍ଷକଙ୍କୁ ବର୍ଷକୁ ୧୦ ଦିନ CL ଓ ୫ ଦିନ ବିଶେଷ CL ମିଳେ। ୫୫ ବର୍ଷ ପର୍ଯ୍ୟନ୍ତ ମହିଳା କର୍ମଚାରୀଙ୍କୁ ଅତିରିକ୍ତ ୧୨ ଦିନ (ମାସକୁ ୧ ଦିନ) ଛୁଟି ଅର୍ଥ ବିଭାଗ O.M. ନଂ 30993/F (11.11.2024) ଅନୁଯାୟୀ ମିଳେ।</p>
         </details>
         <details>
           <summary>How is Earned Leave calculated for vacation department teachers?</summary>
           <p>Under the Orissa Leave Rules, 1966 for Vacation Departments, standard Earned Leave accrual (~30 days/year) is reduced by 20 days for each year the full vacation is availed, leaving around 10 days per year. Unused EL can accumulate up to 300 days.</p>
+          <p class="or-p" lang="or">ସମ୍ପୂର୍ଣ୍ଣ ବିଦ୍ୟାଳୟ ଛୁଟି ଭୋଗ କଲେ ସାଧାରଣ ଅର୍ଜିତ ଛୁଟି (~୩୦ ଦିନ) ରୁ ୨୦ ଦିନ କମି ବର୍ଷକୁ ପ୍ରାୟ ୧୦ ଦିନ ମିଳେ। ଏହା ସର୍ବାଧିକ ୩୦୦ ଦିନ ପର୍ଯ୍ୟନ୍ତ ଜମା ହୋଇପାରିବ।</p>
         </details>
         <details>
           <summary>What leave rules apply to Junior Teachers (Schematic)?</summary>
           <p>Per S&amp;ME Dept Resolution No. 20336/SME dt. 22.08.2023, Junior Teachers (Schematic) are entitled to 15 days of Casual Leave per calendar year and female Junior Teachers (Schematic) with fewer than two surviving children may take up to 6 months of Maternity Leave. EL, HPL, and Commuted Leave do not apply.</p>
+          <p class="or-p" lang="or">S&amp;ME ବିଭାଗ Resolution ନଂ 20336/SME (22.08.2023) ଅନୁଯାୟୀ କନିଷ୍ଠ ଶିକ୍ଷକ (ସ୍କିମାଟିକ୍) ଙ୍କୁ ବର୍ଷକୁ ୧୫ CL ଓ ମହିଳାଙ୍କୁ ୬ ମାସ ମାତୃତ୍ୱ ଛୁଟି ମିଳେ। EL, HPL ଓ Commuted Leave ଲାଗୁ ହୁଏ ନାହିଁ।</p>
         </details>
         <details>
           <summary>Does Odisha have 730-day Child Care Leave (CCL)?</summary>
           <p>No. The 730-day Child Care Leave under CCS (Leave) Rules Rule 43-C applies to Central Government employees and has not been adopted into the Odisha Service Code for regular Odisha State teachers.</p>
+          <p class="or-p" lang="or">ନା। ୭୩୦ ଦିନର CCL କେବଳ କେନ୍ଦ୍ର ସରକାରୀ କର୍ମଚାରୀଙ୍କ ପାଇଁ ଲାଗୁ; ଓଡ଼ିଶା ରାଜ୍ୟ ଶିକ୍ଷକଙ୍କ ପାଇଁ ଏହା ଲାଗୁ ହୋଇନାହିଁ।</p>
         </details>
         <details>
           <summary>Who sanctions leave for Odisha elementary teachers?</summary>
           <p>Headmasters handle local verification and forwarding for Assistant Teachers. The Block Education Officer (BEO) is the primary sanctioning authority on HRMS Odisha, while the District Education Officer (DEO) handles extended medical leave, EOL, or cases exceeding the BEO&rsquo;s delegated power.</p>
+          <p class="or-p" lang="or">ପ୍ରଧାନ ଶିକ୍ଷକ (HM) ଯାଞ୍ଚ କରି ଆଗକୁ ପଠାନ୍ତି, BEO HRMS Odisha ରେ ମୁଖ୍ୟ ମଞ୍ଜୁରୀ ଅଧିକାରୀ ଏବଂ ଦୀର୍ଘକାଳୀନ ଚିକିତ୍ସା ଛୁଟି/EOL ପାଇଁ DEO ମଞ୍ଜୁରୀ ଦିଅନ୍ତି।</p>
         </details>
       </div>
     </div>

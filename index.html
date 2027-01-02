@@ -791,6 +791,17 @@
     </aside>
 
     <!-- ================= DIALOGS ================= -->
+    <dialog id="installHelpDlg" aria-labelledby="installHelpTitle">
+        <div class="dlg">
+            <div class="d-ico"><svg class="i"><use href="#i-download"/></svg></div>
+            <h2 id="installHelpTitle">Install Sikhyak Sathi</h2>
+            <p><strong>Android / Smart Board (Panasonic, etc.):</strong> Tap the browser menu (<strong>&#8942;</strong> or <strong>&#8801;</strong>) and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>. If your built-in panel browser does not show that option, open <strong>sikhyaksathi.in</strong> in <strong>Google Chrome</strong> on the board or bookmark it.</p>
+            <p lang="or">ପ୍ୟାନେଲ୍ ବୋର୍ଡ୍ କିମ୍ବା ମୋବାଇଲ୍ ବ୍ରାଉଜର୍‌ର ମେନୁ (<strong>&#8942;</strong> / <strong>&#8801;</strong>) ରେ କ୍ଲିକ୍ କରି <strong>Add to Home screen</strong> କିମ୍ବା <strong>Install app</strong> ବାଛନ୍ତୁ। ଯଦି ବିଲ୍ଟ-ଇନ୍ ବ୍ରାଉଜର୍‌ରେ ଏହି ଅପ୍ସନ୍ ନଥାଏ, ତେବେ ବୋର୍ଡ୍‌ରେ <strong>Google Chrome</strong> ରେ <strong>sikhyaksathi.in</strong> ଖୋଲନ୍ତୁ କିମ୍ବା ବୁକ୍‌ମାର୍କ (Bookmark) କରି ରଖନ୍ତୁ।</p>
+            <p><strong>iPhone / iPad:</strong> Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</p>
+            <button class="btn btn-primary" type="button" data-close>Got it / ବୁଝିଲି</button>
+        </div>
+    </dialog>
+
     <!-- Install bar + toast -->
     <div class="install-bar" id="installBar" role="region" aria-label="Install app">
         <img src="icon.png" alt="" width="42" height="42">
@@ -1141,7 +1152,12 @@
         var deferredPrompt = null;
         var INSTALL_KEY = "sikhyasathi_install_bar_dismissed";
         var SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
-        var headerInstall = $("#headerInstallBtn"), bar = $("#installBar");
+        var headerInstall = $("#headerInstallBtn"), bar = $("#installBar"), installHelpDlg = $("#installHelpDlg");
+        var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+
+        if (!isStandalone) {
+            headerInstall.style.display = "inline-flex";
+        }
 
         window.addEventListener("beforeinstallprompt", function (e) {
             e.preventDefault();
@@ -1153,13 +1169,20 @@
             }
         });
         function triggerInstall() {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then(function (c) {
-                if (c.outcome === "accepted") { headerInstall.style.display = "none"; }
-                bar.classList.remove("show");
-                deferredPrompt = null;
-            });
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(function (c) {
+                    if (c.outcome === "accepted") { headerInstall.style.display = "none"; }
+                    bar.classList.remove("show");
+                    deferredPrompt = null;
+                });
+                return;
+            }
+            if (installHelpDlg && installHelpDlg.showModal) {
+                installHelpDlg.showModal();
+            } else {
+                showToast("Open browser menu (⋮) → Add to Home screen");
+            }
         }
         headerInstall.addEventListener("click", triggerInstall);
         $("#barInstallBtn").addEventListener("click", triggerInstall);
