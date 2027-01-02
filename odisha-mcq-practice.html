@@ -102,6 +102,7 @@
         .pill-link:hover { border-color: var(--primary); color: var(--primary); }
 
         .cat-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+        .cat-tabs.two-col { grid-template-columns: repeat(2, 1fr); }
         .cat-tab { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 11px 8px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; box-shadow: var(--shadow); }
         .cat-tab b { display: block; font-size: 13.5px; line-height: 1.25; }
         .cat-tab small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -237,8 +238,8 @@
     <main class="wrap" id="main">
         <!-- CATALOG VIEW -->
         <section id="catalogView">
-            <div class="cat-tabs" role="tablist" aria-label="MCQ Categories">
-                <button type="button" class="cat-tab active" data-cat="textbooks" role="tab" aria-selected="true">
+            <div class="cat-tabs two-col" id="catTabs" role="tablist" aria-label="Exam Categories" hidden>
+                <button type="button" class="cat-tab active" data-cat="textbooks" role="tab" aria-selected="true" hidden>
                     <b>Class 3–10</b>
                     <small id="stat-textbooks">Textbooks</small>
                 </button>
@@ -384,6 +385,7 @@
         var catalog = null;
         var state = {
             view: 'catalog',
+            section: 'class',
             cat: 'textbooks',
             group: 'All',
             sub: 'All',
@@ -396,6 +398,18 @@
             timerSec: 0,
             timerId: null
         };
+
+        function applySectionFromUrl(sp) {
+            var cp = sp.get('cat');
+            var sec = sp.get('section');
+            if (cp === 'otet' || cp === 'junior-teacher' || sec === 'exam') {
+                state.section = 'exam';
+                state.cat = (cp === 'junior-teacher') ? 'junior-teacher' : 'otet';
+            } else {
+                state.section = 'class';
+                state.cat = 'textbooks';
+            }
+        }
 
         function stopTimer() {
             if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
@@ -422,10 +436,32 @@
         }
 
         function syncCatalogHeader() {
-            if (state.cat === 'otet' || state.cat === 'junior-teacher') {
+            var isExam = state.section === 'exam';
+            if (isExam) {
                 setHeader('Teacher Exam Prep', 'OTET & Teacher Exam');
+                $('searchInput').placeholder = 'Search OTET Paper-I, Paper-II, 2025, Shift…';
             } else {
                 setHeader('Class 3–10', 'MCQ Practice');
+                $('searchInput').placeholder = 'Search chapter or subject (e.g. Odia, Science)…';
+            }
+            var catTabs = $('catTabs');
+            if (catTabs) {
+                catTabs.hidden = !isExam;
+                catTabs.classList.toggle('two-col', isExam);
+                var tbBtn = catTabs.querySelector('[data-cat="textbooks"]');
+                var otBtn = catTabs.querySelector('[data-cat="otet"]');
+                var jtBtn = catTabs.querySelector('[data-cat="junior-teacher"]');
+                if (tbBtn) tbBtn.hidden = isExam;
+                if (otBtn) otBtn.hidden = !isExam;
+                if (jtBtn) jtBtn.hidden = !isExam;
+            }
+            if (catalog && catalog.categories) {
+                var tbQ = 0, exQ = 0;
+                catalog.categories.forEach(function (c) {
+                    if (c.id === 'textbooks') tbQ += c.questions;
+                    else if (c.id === 'otet' || c.id === 'junior-teacher') exQ += c.questions;
+                });
+                $('totalStat').textContent = (isExam ? exQ : tbQ).toLocaleString('en-IN') + ' Qs total';
             }
         }
 
@@ -438,7 +474,7 @@
             $('resultView').hidden = true;
             syncCatalogHeader();
             if (push !== false) {
-                var suffix = state.cat !== 'textbooks' ? '?cat=' + encodeURIComponent(state.cat) : '';
+                var suffix = state.section === 'exam' ? '?cat=' + encodeURIComponent(state.cat) : '';
                 try { history.replaceState(null, '', location.pathname + suffix); } catch (e) {}
             }
             renderCatalog();
@@ -515,6 +551,13 @@
                 .then(function (data) {
                     state.view = 'player';
                     state.quiz = data;
+                    if (data.c === 'otet' || data.c === 'junior-teacher') {
+                        state.section = 'exam';
+                        state.cat = data.c;
+                    } else if (data.c === 'textbooks') {
+                        state.section = 'class';
+                        state.cat = 'textbooks';
+                    }
                     state.idx = 0;
                     state.answers = {};
                     state.submitted = false;
@@ -678,10 +721,13 @@
         });
         document.querySelectorAll('.cat-tab').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                state.cat = btn.getAttribute('data-cat');
+                var chosen = btn.getAttribute('data-cat');
+                if (chosen !== 'otet' && chosen !== 'junior-teacher' && chosen !== 'textbooks') return;
+                state.cat = chosen;
+                state.section = (chosen === 'textbooks') ? 'class' : 'exam';
                 state.group = 'All'; state.sub = 'All';
                 syncCatalogHeader();
-                var suffix = state.cat !== 'textbooks' ? '?cat=' + encodeURIComponent(state.cat) : '';
+                var suffix = state.section === 'exam' ? '?cat=' + encodeURIComponent(state.cat) : '';
                 try { history.replaceState(null, '', location.pathname + suffix); } catch (e) {}
                 renderCatalog();
             });
@@ -746,10 +792,9 @@
         window.addEventListener('popstate', function () {
             var sp = new URLSearchParams(location.search);
             var qp = sp.get('quiz');
-            var cp = sp.get('cat');
             if (qp) openQuiz(qp, false);
             else {
-                if (cp === 'textbooks' || cp === 'otet' || cp === 'junior-teacher') state.cat = cp;
+                applySectionFromUrl(sp);
                 showCatalog(false);
             }
         });
@@ -765,15 +810,11 @@
                         if (el) el.textContent = c.questions.toLocaleString('en-IN') + ' Qs';
                     });
                 }
-                if (data.stats) {
-                    $('totalStat').textContent = data.stats.questions.toLocaleString('en-IN') + ' total Qs';
-                }
                 var sp = new URLSearchParams(location.search);
                 var qp = sp.get('quiz');
-                var cp = sp.get('cat');
                 if (qp) openQuiz(qp, false);
                 else {
-                    if (cp === 'textbooks' || cp === 'otet' || cp === 'junior-teacher') state.cat = cp;
+                    applySectionFromUrl(sp);
                     syncCatalogHeader();
                     renderCatalog();
                 }

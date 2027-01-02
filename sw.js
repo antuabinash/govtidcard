@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sikhya-sathi-cache-v19';
+const CACHE_NAME = 'sikhya-sathi-cache-v20';
 
 // Core files cached for offline use
 const urlsToCache = [
