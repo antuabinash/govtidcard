@@ -233,7 +233,19 @@
         .site-footer .flinks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin-bottom: 0.6rem; }
         .site-footer .flinks a { color: var(--primary-blue); text-decoration: none; font-weight: 600; }
         .site-footer .flinks a:hover { text-decoration: underline; }
-        @media print { .site-footer, .home-link { display: none !important; } }
+        @media print { .site-footer, .home-link, details.info-toggle { display: none !important; } }
+        details.info-toggle { background: var(--white); border-radius: 12px; margin-top: 1.5rem; box-shadow: var(--shadow-sm); overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 0.95rem; font-weight: 700; color: var(--primary-blue); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 1.25rem; font-weight: 600; line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid #E2E8F0; color: var(--text-dark); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle .info-body { padding: 1rem 1.25rem 1.25rem; color: #334155; line-height: 1.6; font-size: 0.93rem; }
+        details.info-toggle .info-body h3 { color: var(--text-dark); font-size: 1rem; margin: 1rem 0 0.45rem; }
+        details.info-toggle .info-body h3:first-child { margin-top: 0; }
+        details.info-toggle .info-body p { margin-bottom: 0.6rem; }
+        details.info-toggle .info-body ul { margin: 0.35rem 0 0.85rem 1.25rem; }
+        details.info-toggle .info-body li { margin: 0.3rem 0; }
 
     </style>
 <!-- Google AdSense -->
@@ -264,48 +276,47 @@
             No abbreviations found matching your search.
         </div>
 
-        <section class="guide-section" aria-labelledby="abbrGuideTitle">
-            <h2 id="abbrGuideTitle">Reference Guide: Essential Education Acronyms in Odisha</h2>
-            <p>Government circulars, teacher training modules, school inspection registers, and NEP 2020 frameworks use dozens of specialized abbreviations. This free reference glossary compiles <strong>175+ commonly used Odisha and national school education acronyms</strong> with fast search by short form, full expansion, or category — helpful for classroom teachers, headmasters, cluster coordinators, and OTET/OSSTET candidates.</p>
+        <details class="info-toggle">
+            <summary>Quick Reference: Top 15 Acronyms &amp; Categories</summary>
+            <div class="info-body">
+                <p>This searchable glossary covers <strong>175+ Odisha and national education abbreviations</strong> used in circulars, teacher training modules, school inspection registers, and NEP 2020 frameworks. Type any short form or keyword in the search bar above to filter instantly without reloading the page.</p>
 
-            <h3>Categories Covered</h3>
-            <ul>
-                <li><strong>NEP &amp; National Frameworks:</strong> Foundational Literacy and Numeracy (FLN), NCF-FS, NCF-SE, NIPUN, PARAKH, DIKSHA, NISHTHA, and RTE norms.</li>
-                <li><strong>SCERT &amp; Teacher Training:</strong> TE &amp; SCERT, DIET, CTE, IASE, BITE, DRG, SRG, CRCC, BRCC, and CPD programmes.</li>
-                <li><strong>OSEPA &amp; School Administration:</strong> Directorate roles (DSE, DEE), BEO, DEO, SMC, SMDC, PTA, MTA, and Odisha school registers.</li>
-                <li><strong>BSE &amp; CHSE Examinations:</strong> OTET, OSSTET, HSC, CCE, FA/SA assessments, NRTS, NMMS, and PMST scholarships.</li>
-                <li><strong>Teacher Education Cadres:</strong> D.El.Ed, B.Ed, M.Ed, TGT, PGT, PRT, PET, Junior Teacher, and common leave types (CL, EL, ML).</li>
-                <li><strong>Inclusive Education (CWSN):</strong> IEP, UDL, ALM, SLD, RPwD Act, and disability support terminology.</li>
-                <li><strong>EdTech &amp; Data Portals:</strong> U-DISE+, SDMIS, ICT, e-Vidyalaya, SWAYAM, and OER platforms.</li>
-                <li><strong>Samagra Shiksha &amp; Welfare Schemes:</strong> PM-POSHAN (MDM), PFMS, SNA, RBSK, WIFS, KGBV, OAV, and EMRS.</li>
-            </ul>
+                <h3>Categories Covered</h3>
+                <ul>
+                    <li><strong>NEP &amp; National Frameworks:</strong> FLN, NCF-FS, NCF-SE, NIPUN, PARAKH, DIKSHA, NISHTHA, RTE.</li>
+                    <li><strong>SCERT &amp; Teacher Training:</strong> TE &amp; SCERT, DIET, CTE, IASE, BITE, DRG, SRG, CRCC, BRCC, CPD.</li>
+                    <li><strong>OSEPA &amp; Administration:</strong> DSE, DEE, BEO, DEO, SMC, SMDC, PTA, MTA, Odisha registers.</li>
+                    <li><strong>BSE &amp; CHSE Exams:</strong> OTET, OSSTET, HSC, CCE, FA/SA, NRTS, NMMS, PMST.</li>
+                    <li><strong>Cadres, Inclusive Ed &amp; EdTech:</strong> D.El.Ed, B.Ed, TGT, PGT, IEP, UDL, U-DISE+, SDMIS, PM-POSHAN.</li>
+                </ul>
 
-            <h3>Quick-Reference Table: 15 Most Common Odisha School Acronyms</h3>
-            <div class="ref-wrap">
-                <table class="ref-table">
-                    <thead>
-                        <tr><th>Abbreviation</th><th>Full Form</th><th>Where Teachers Encounter It</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><strong>OSEPA</strong></td><td>Odisha School Education Programme Authority</td><td>State-level Samagra Shiksha implementation body</td></tr>
-                        <tr><td><strong>SCERT</strong></td><td>State Council of Educational Research and Training</td><td>Textbooks, curriculum, lesson plans &amp; academic training</td></tr>
-                        <tr><td><strong>DIET</strong></td><td>District Institute of Education and Training</td><td>District teacher training &amp; academic resource support</td></tr>
-                        <tr><td><strong>CRCC</strong></td><td>Cluster Resource Centre Coordinator</td><td>Monthly cluster meetings (MSM) &amp; school mentoring</td></tr>
-                        <tr><td><strong>BRCC</strong></td><td>Block Resource Centre Coordinator</td><td>Block-level academic monitoring &amp; workshops</td></tr>
-                        <tr><td><strong>BEO</strong></td><td>Block Education Officer</td><td>Block school administration, leave &amp; MDM circulars</td></tr>
-                        <tr><td><strong>DEO</strong></td><td>District Education Officer</td><td>District administration for elementary &amp; secondary schools</td></tr>
-                        <tr><td><strong>FLN</strong></td><td>Foundational Literacy and Numeracy</td><td>Sishu Vatika to Class 3 reading &amp; math competency</td></tr>
-                        <tr><td><strong>NIPUN</strong></td><td>National Initiative for Proficiency in Reading with Understanding and Numeracy</td><td>Foundational learning mission &amp; tracking registers</td></tr>
-                        <tr><td><strong>OCF</strong></td><td>Odisha Curriculum Framework</td><td>State curricular goals &amp; learning outcomes</td></tr>
-                        <tr><td><strong>OTET</strong></td><td>Odisha Teacher Eligibility Test</td><td>Eligibility test for Classes I–VIII conducted by BSE Odisha</td></tr>
-                        <tr><td><strong>OSSTET</strong></td><td>Odisha Secondary School Teacher Eligibility Test</td><td>Eligibility test for secondary school teachers in Odisha</td></tr>
-                        <tr><td><strong>U-DISE+</strong></td><td>Unified District Information System for Education Plus</td><td>Annual school, enrollment &amp; infrastructure data portal</td></tr>
-                        <tr><td><strong>PM-POSHAN</strong></td><td>Pradhan Mantri Poshan Shakti Nirman</td><td>Mid-Day Meal nutrition programme in government schools</td></tr>
-                        <tr><td><strong>SMC</strong></td><td>School Management Committee</td><td>Community governance, school development &amp; oversight</td></tr>
-                    </tbody>
-                </table>
+                <h3>Top 15 Odisha School Acronyms</h3>
+                <div class="ref-wrap">
+                    <table class="ref-table">
+                        <thead>
+                            <tr><th>Abbreviation</th><th>Full Form</th><th>Where Used</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>OSEPA</strong></td><td>Odisha School Education Programme Authority</td><td>State Samagra Shiksha body</td></tr>
+                            <tr><td><strong>SCERT</strong></td><td>State Council of Educational Research and Training</td><td>Textbooks, curriculum &amp; training</td></tr>
+                            <tr><td><strong>DIET</strong></td><td>District Institute of Education and Training</td><td>District teacher training</td></tr>
+                            <tr><td><strong>CRCC</strong></td><td>Cluster Resource Centre Coordinator</td><td>Monthly cluster meetings (MSM)</td></tr>
+                            <tr><td><strong>BRCC</strong></td><td>Block Resource Centre Coordinator</td><td>Block academic mentoring</td></tr>
+                            <tr><td><strong>BEO</strong></td><td>Block Education Officer</td><td>Block school &amp; MDM admin</td></tr>
+                            <tr><td><strong>DEO</strong></td><td>District Education Officer</td><td>District education admin</td></tr>
+                            <tr><td><strong>FLN</strong></td><td>Foundational Literacy and Numeracy</td><td>Sishu Vatika–Class 3 basics</td></tr>
+                            <tr><td><strong>NIPUN</strong></td><td>National Initiative for Proficiency in Reading with Understanding and Numeracy</td><td>Foundational learning mission</td></tr>
+                            <tr><td><strong>OCF</strong></td><td>Odisha Curriculum Framework</td><td>State curricular goals &amp; LOs</td></tr>
+                            <tr><td><strong>OTET</strong></td><td>Odisha Teacher Eligibility Test</td><td>Classes I–VIII eligibility exam</td></tr>
+                            <tr><td><strong>OSSTET</strong></td><td>Odisha Secondary School Teacher Eligibility Test</td><td>Secondary eligibility exam</td></tr>
+                            <tr><td><strong>U-DISE+</strong></td><td>Unified District Information System for Education Plus</td><td>Annual school data portal</td></tr>
+                            <tr><td><strong>PM-POSHAN</strong></td><td>Pradhan Mantri Poshan Shakti Nirman</td><td>Mid-Day Meal programme</td></tr>
+                            <tr><td><strong>SMC</strong></td><td>School Management Committee</td><td>Community school governance</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </section>
+        </details>
     </div>
 
     <footer class="site-footer">

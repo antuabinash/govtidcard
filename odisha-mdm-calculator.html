@@ -185,6 +185,19 @@ section{padding:0 16px}
 .site-footer .flinks a{color:var(--brand);text-decoration:none;font-weight:600}
 .site-footer .flinks a:hover{text-decoration:underline}
 .backbtn{text-decoration:none;color:var(--ink)}
+details.info-toggle{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+details.info-toggle>summary{list-style:none;cursor:pointer;padding:13px 16px;font-size:13.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:space-between;user-select:none}
+details.info-toggle>summary::-webkit-details-marker{display:none}
+details.info-toggle>summary::after{content:"+";font-size:18px;font-weight:600;color:var(--brand);line-height:1}
+details.info-toggle[open]>summary{border-bottom:1px solid var(--line);color:var(--ink)}
+details.info-toggle[open]>summary::after{content:"−"}
+details.info-toggle .info-body{padding:14px 16px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+details.info-toggle .info-body h3{font-size:13.5px;font-weight:800;color:var(--ink);margin:12px 0 6px}
+details.info-toggle .info-body h3:first-child{margin-top:0}
+details.info-toggle .info-body p{margin:0 0 8px}
+details.info-toggle .info-body ul{margin:4px 0 8px 18px;padding:0}
+details.info-toggle .info-body li{margin:4px 0}
+details.info-toggle .info-body strong{color:var(--ink)}
 </style>
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-1373781193227796">
@@ -247,38 +260,34 @@ section{padding:0 16px}
     <div class="pane" id="pane-cls"><div id="categoryResults"></div></div>
   </section>
 
-  <section class="guide-sec" aria-labelledby="mdmGuideTitle">
-    <div class="guide-card">
-      <h2 id="mdmGuideTitle">How to Use the Odisha PM POSHAN (MDM) Calculator</h2>
-      <p>This free calculator helps Odisha school teachers, headmasters, and Mid-Day Meal (PM POSHAN) in-charge staff estimate daily dry ration requirements and material costs in seconds. All attendance numbers you enter are saved locally on your own device so you only need to adjust daily changes.</p>
-      <ol>
-        <li><strong>Select the meal date:</strong> Use the weekday strip or the calendar button at the top right to pick the serving day. The calculator automatically switches between the Egg, Soya Badi, and Dalma menus.</li>
-        <li><strong>Enter student attendance:</strong> Tap <strong>+</strong> or <strong>−</strong> (or type directly) for Shishu Vatika / Balvatika, Primary (Classes I–V), Upper Primary (Classes VI–VIII), and High School (Classes IX–X).</li>
-        <li><strong>Review totals or class-wise breakup:</strong> Switch between the <em>Ingredients</em> tab for total kitchen issue quantities and the <em>By class</em> tab to fill individual registers.</li>
-        <li><strong>Share the daily summary:</strong> Tap <strong>Share</strong> at the bottom to copy or send a clean text report via WhatsApp for daily school records.</li>
-      </ol>
+  <section class="guide-sec" aria-label="Weekly menu and ration norms">
+    <details class="info-toggle">
+      <summary>Weekly Menu &amp; Ration Norms</summary>
+      <div class="info-body">
+        <h3>Odisha Weekly MDM Menu</h3>
+        <table class="guide-table">
+          <thead>
+            <tr><th>Days</th><th>Standard Menu</th><th>Special Item</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mon, Wed, Fri</td><td>Bhata (Rice) + Egg Curry</td><td>1 Egg per student</td></tr>
+            <tr><td>Tue, Sat</td><td>Bhata + Soya Badi Curry</td><td>Nutrition-rich Ladoo</td></tr>
+            <tr><td>Thursday</td><td>Bhata + Dalma</td><td>Nutrition-rich Ladoo</td></tr>
+          </tbody>
+        </table>
 
-      <h3>Odisha Weekly MDM Menu Reference</h3>
-      <table class="guide-table">
-        <thead>
-          <tr><th>Days</th><th>Standard Menu</th><th>Special Item</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Monday, Wednesday, Friday</td><td>Bhata (Rice) + Egg Curry</td><td>1 Egg per student</td></tr>
-          <tr><td>Tuesday, Saturday</td><td>Bhata + Soya Badi Curry</td><td>Nutrition-rich Ladoo</td></tr>
-          <tr><td>Thursday</td><td>Bhata + Dalma</td><td>Nutrition-rich Ladoo</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Reference Per-Student Ration Norms</h3>
-      <p>Quantities follow standard Odisha school reference slabs used in daily register preparation:</p>
-      <ul>
-        <li><strong>Rice allocation:</strong> 100 g per student for Shishu Vatika / Balvatika and Primary (Classes I–V); 150 g for Upper Primary (Classes VI–VIII); and 200 g for High School (Classes IX–X).</li>
-        <li><strong>Pulse &amp; protein items:</strong> 25 g dal or 12 g soya badi for the primary group; 30 g dal or 25 g soya badi for upper primary and high school students; 1 egg on egg-menu days.</li>
-        <li><strong>Vegetables, oil &amp; fuel:</strong> 60 g vegetables and 5 g oil for primary; 100 g vegetables and 7.5 g oil for upper primary and high school, along with fuel and condiments calculated per student.</li>
-      </ul>
-      <p><strong>Important verification note:</strong> Cooking cost rates, egg prices, and ladoo entitlements can be revised by the Government of Odisha from time to time. Always cross-check the calculated figures against the latest official State PM POSHAN or Block Education Officer (BEO) circular before maintaining statutory cash books or submitting monthly utilization bills.</p>
-    </div>
+        <h3>Per-Student Ration Reference Slabs</h3>
+        <ul>
+          <li><strong>Rice:</strong> 100 g for Shishu Vatika / Balvatika and Primary (Classes I–V); 150 g for Upper Primary (Classes VI–VIII); 200 g for High School (Classes IX–X).</li>
+          <li><strong>Dal &amp; Soya Badi:</strong> 25 g dal or 12 g soya badi (Primary group); 30 g dal or 25 g soya badi (Upper Primary &amp; High School).</li>
+          <li><strong>Vegetables, Oil &amp; Fuel:</strong> 60 g vegetables and 5 g oil (Primary); 100 g vegetables and 7.5 g oil (Upper Primary &amp; High School), plus condiments and fuel per student.</li>
+          <li><strong>Egg &amp; Ladoo:</strong> 1 egg on Monday, Wednesday, Friday; 1 nutrition-rich ladoo on Tuesday, Thursday, Saturday.</li>
+        </ul>
+        <p><strong>Attendance &amp; privacy:</strong> Student counts stay in your browser's local storage on this device for daily convenience and are never uploaded. Material cost totals cover cooking ingredients, eggs, ladoo, and fuel excluding free government rice.</p>
+        <p><strong>Quick share summary:</strong> Use the Share button in the bottom bar to copy or send today's date, menu, attendance totals, ingredient weights, and total cooking cost directly to WhatsApp or school register notes.</p>
+        <p><strong>Verification note:</strong> Cooking cost rates, egg prices, and menu norms can be revised by official State PM POSHAN or BEO circulars. Always verify final figures against your latest departmental order before submitting statutory bills or registers.</p>
+      </div>
+    </details>
   </section>
 
   <footer class="site-footer">

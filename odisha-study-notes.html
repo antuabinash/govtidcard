@@ -304,6 +304,14 @@
             .paper-foot { display: none; }
             .qa { break-inside: avoid; }
         }
+        details.info-toggle { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle > .about { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px 18px; }
+        @media print { details.info-toggle { display: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -371,7 +379,9 @@
     </main>
 
     <div class="wrap no-print" id="aboutHost">
-        <section class="about" aria-label="About the Study Notes">
+        <details class="info-toggle">
+            <summary>About Study Notes &amp; FAQ</summary>
+            <section class="about" aria-label="About the Study Notes">
             <div>
                 <h2>Chapter notes in Odia, ready to read or print</h2>
                 <p>The <strong>Study Notes</strong> library organizes every chapter from <strong>Class 1 to Class 8</strong> (32 subjects and 389 chapters) into two clear Odia revision aids: a full <strong>chapter summary (ସାରାଂଶ)</strong> and concise <strong>key points (ମୁଖ୍ୟ ବିନ୍ଦୁ)</strong>, arranged class by class and subject by subject.</p>
@@ -383,6 +393,7 @@
                 <details><summary>Can I change the text size?</summary><p>Yes. Use A+ and A− above the notes. Your preferred reading size and dark/light theme are remembered locally on your device.</p></details>
             </div>
         </section>
+        </details>
     </div>
 
     <footer class="site-footer">

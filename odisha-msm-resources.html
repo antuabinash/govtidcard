@@ -214,6 +214,14 @@
         
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
         @media print { .site-header, .site-footer, .hero, .about, .toast, .skip-link, .mo-btns { display: none !important; } .mo { box-shadow: none; break-inside: avoid; } .kp:not([open]) .kp-body { display: grid; } }
+        details.info-toggle { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle > .about { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px 18px; }
+        @media print { details.info-toggle { display: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -278,7 +286,9 @@
         <div id="months" aria-live="polite"></div>
         <p class="lead-note">New months are added after each meeting.</p>
 
-        <section class="about" aria-label="About MSM resources">
+        <details class="info-toggle">
+            <summary>About MSM Resources &amp; FAQ</summary>
+            <section class="about" aria-label="About MSM resources">
             <div>
                 <h2>What is MSM (ଏମ.ଏସ.ଏମ.)?</h2>
                 <p>MSM is the <strong>monthly cluster-level meeting</strong> (ମାସିକ କ୍ଲଷ୍ଟର ସ୍ତରୀୟ ବୈଠକ) organized across Odisha school clusters under SCERT and OSEPA guidance. Teachers, CRCCs, and head teachers meet once a month to share effective classroom practices, review the <strong>Learning Ladder register (ଶିକ୍ଷଣ ସୋପାନ ରେଜିଷ୍ଟର)</strong> for Foundational Literacy and Numeracy (FLN), showcase teaching-learning materials (TLM) in a <strong>Gallery Walk</strong>, and align on follow-up tasks for the coming month.</p>
@@ -290,6 +300,7 @@
                 <details><summary>Are the key points official?</summary><p>They are short notes made from the monthly meeting material. Sikhyak Sathi is an independent portal, so please read the PDF and follow your official circulars. Tell us about any mistake on the <a href="contact.html">contact page</a>.</p></details>
             </div>
         </section>
+        </details>
     </main>
 
     <footer class="site-footer">

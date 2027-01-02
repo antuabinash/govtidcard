@@ -204,6 +204,14 @@
         .toast { position: fixed; left: 50%; bottom: calc(20px + var(--safe-b)); transform: translate(-50%, 160%); opacity: 0; pointer-events: none; z-index: 12000; background: #1D2338; color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 14px; font-weight: 600; box-shadow: 0 14px 34px rgba(0,0,0,0.35); max-width: calc(100vw - 32px); text-align: center; transition: transform 0.3s cubic-bezier(.2,.8,.2,1), opacity 0.2s; }
         .toast.show { transform: translate(-50%, 0); opacity: 1; }
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+        details.info-toggle { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle > .about { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px 18px; }
+        @media print { details.info-toggle { display: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -315,7 +323,9 @@
             <span>PDFs can be large, so Wi-Fi is best. If the download does not start, check your notification bar or Downloads folder, then try again.</span>
         </div>
 
-        <section class="about" aria-label="About the OCF learning outcomes">
+        <details class="info-toggle">
+            <summary>About OCF Learning Outcomes &amp; FAQ</summary>
+            <section class="about" aria-label="About the OCF learning outcomes">
             <div>
                 <h2>Odisha OCF learning outcomes, by stage</h2>
                 <p>Download the PDF guidelines for the new <strong>Odisha Curriculum Framework (OCF)</strong>, aligned with <strong>NIPUN Bharat</strong> and <strong>FLN</strong> targets. Follow the educational milestones across <strong>Maulika Stara</strong> (Foundational), <strong>Prastuti Stara</strong> (Preparatory) and <strong>Madhya Stara</strong> (Middle).</p>
@@ -327,6 +337,7 @@
                 <details><summary>The download did not start. What now?</summary><p>Check your notification bar and Downloads folder first. If it is not there, tap Download PDF again on a stable connection.</p></details>
             </div>
         </section>
+        </details>
     </main>
 
     <footer class="site-footer">

@@ -260,6 +260,14 @@
             .dbox { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .state { display: none !important; }
         }
+        details.info-toggle { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle > .about { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px 18px; }
+        @media print { details.info-toggle { display: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -1227,7 +1235,9 @@
             <button class="btn" type="button" id="emptyReset">Show everything</button>
         </div>
 
-        <section class="about" aria-label="About the Odisha academic calendar">
+        <details class="info-toggle">
+            <summary>About Academic Calendar &amp; FAQ</summary>
+            <section class="about" aria-label="About the Odisha academic calendar">
             <div>
                 <h2>About the Odisha school academic calendar 2026-27</h2>
                 <p>This calendar lists the month-by-month schedule for <strong>Odisha schools from April 2026 to March 2027</strong>: preparation and recapitulation, <strong>club and house activities</strong>, <strong>Parent-Teacher Meetings</strong>, staff meetings, national days and celebrations, and all <strong>holidays and vacations</strong>.</p>
@@ -1240,6 +1250,7 @@
                 <details><summary>How do I get these dates on my phone?</summary><p>Tap Add to calendar to download a file with every dated activity. Open it on your phone and choose your calendar app.</p></details>
             </div>
         </section>
+        </details>
     </main>
 
     <footer class="site-footer">

@@ -220,6 +220,14 @@
         @media print {
             .site-header, .site-footer, .hero, .cstrip, .actions, .about, .toast, .skip-link, .doc-btns, .preview { display: none !important; }
         }
+        details.info-toggle { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle > .about { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px 18px; }
+        @media print { details.info-toggle { display: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -294,7 +302,9 @@
 
         <div id="view" aria-live="polite"></div>
 
-        <section class="about" aria-label="About the annual plan">
+        <details class="info-toggle">
+            <summary>About Annual Plans &amp; FAQ</summary>
+            <section class="about" aria-label="About the annual plan">
             <div>
                 <h2>What is the annual plan (ବାର୍ଷିକ ଶୈକ୍ଷିକ ଯୋଜନା)?</h2>
                 <p>The annual plan splits the school year into months. For each class it lists the <strong>working days</strong>, the <strong>learning days</strong>, and the <strong>periods and chapters</strong> to be taught in every subject, such as Odia, English, Maths, EVS and Social Science.</p>
@@ -314,6 +324,7 @@
                 <details><summary>Is this the official plan?</summary><p>Sikhyak Sathi is an independent portal. Please check the plan against your school's official circulars, and tell us about any mistake through the <a href="contact.html">contact page</a>.</p></details>
             </div>
         </section>
+        </details>
     </main>
 
     <footer class="site-footer">

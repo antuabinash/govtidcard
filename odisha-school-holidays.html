@@ -253,6 +253,14 @@
             .state { display: none !important; }
             .total { background: none !important; color: #000; box-shadow: none; border: 1px solid #bbb; }
         }
+        details.info-toggle { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle > .about { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px 18px; }
+        @media print { details.info-toggle { display: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -713,7 +721,9 @@
 
         <div class="total"><span>Grand total</span><strong>82 days</strong></div>
 
-        <section class="about" aria-label="About the Odisha school holiday list">
+        <details class="info-toggle">
+            <summary>About 2027 Holiday List &amp; FAQ</summary>
+            <section class="about" aria-label="About the Odisha school holiday list">
             <div>
                 <h2>About the Odisha school holiday list 2027</h2>
                 <p>This is the holiday schedule for <strong>elementary, primary and secondary schools in Odisha</strong> (ଛୁଟି ତାଲିକା), totaling <strong>82 days (excluding Sundays)</strong>. It includes the long <strong>Summer Vacation</strong> (38 days), <strong>Puja Vacation</strong> (10 days) and <strong>Winter Break</strong> (8 days), plus 24 individual non-Sunday holidays/observances and 2 local holidays.</p>
@@ -727,6 +737,7 @@
                 <details><summary>Can I add these dates to my phone calendar?</summary><p>Yes. Tap Add to calendar to download a file with every holiday. Open it on your phone and choose your calendar app.</p></details>
             </div>
         </section>
+        </details>
     </main>
 
     <footer class="site-footer">

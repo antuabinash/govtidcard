@@ -324,6 +324,19 @@
         .site-footer .flinks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; }
         .site-footer .flinks a { color: var(--primary, #2F5BEA); text-decoration: none; font-weight: 600; }
         .site-footer .flinks a:hover { text-decoration: underline; }
+        details.info-toggle { margin-top: 20px; background: var(--surface, #FFFFFF); border: 1px solid var(--line, #E4E8F1); border-radius: 16px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 13px 16px; font-size: 0.9rem; font-weight: 700; color: var(--muted, #586178); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 1.15rem; font-weight: 600; color: var(--primary, #2F5BEA); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line, #E4E8F1); color: var(--text, #12172B); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle .info-body { padding: 14px 16px; color: var(--muted, #586178); font-size: 0.9rem; line-height: 1.65; }
+        details.info-toggle .info-body h3 { color: var(--text, #12172B); font-size: 0.94rem; font-weight: 800; margin: 12px 0 6px; }
+        details.info-toggle .info-body h3:first-child { margin-top: 0; }
+        details.info-toggle .info-body p { margin-bottom: 8px; }
+        details.info-toggle .info-body ul { margin: 4px 0 10px 20px; }
+        details.info-toggle .info-body li { margin: 4px 0; }
+        details.info-toggle .info-body strong { color: var(--text, #12172B); }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -429,25 +442,21 @@
             </div>
         </div>
 
-        <section class="card no-print guide-card" aria-labelledby="ptGuideHeading">
-            <h2 id="ptGuideHeading">How to Create &amp; Print Odisha Daily / Weekly A4 Lesson Plans</h2>
-            <p>The <strong>Daily Lesson Planner</strong> generates neat, school-ready <strong>A4 landscape Panchapadi lesson plans</strong> for Sisu Vatika and Classes 1 to 8 directly inside your browser. All profile settings and selected periods stay privately in your device's local storage so your next day's plan takes only seconds.</p>
-            <ol>
-                <li><strong>Save your profile once:</strong> Enter your School Name, Teacher Name, and Periods per Day (6 periods fit comfortably on one A4 landscape sheet).</li>
-                <li><strong>Select class, subject, chapter &amp; period:</strong> Open each period tab in the workspace and choose the exact curriculum unit from our offline database of 10,100 periods.</li>
-                <li><strong>Generate Single Day or Auto-Weekly plans:</strong> Use <em>Single Day Plan</em> for one teaching day, or <em>Auto-Weekly Plan</em> to automatically advance across multiple consecutive working days.</li>
-                <li><strong>Choose With or Without Dates:</strong> Toggle dates on or off at any time — both in the builder and inside the live print preview.</li>
-                <li><strong>Tap to edit, print, or share PDF:</strong> Every cell in the preview table is editable before you print cleanly or export a PDF file.</li>
-            </ol>
-
-            <h3>Frequently Asked Questions</h3>
-            <ul>
-                <li><strong>Will this guide or footer appear on my printed lesson plan?</strong> No. Everything outside the A4 lesson plan table is automatically hidden during printing and PDF export.</li>
-                <li><strong>Is my school name or plan uploaded to any server?</strong> No. All details are stored only in your browser's local storage on your own phone or computer.</li>
-                <li><strong>How do I save as PDF on Android or desktop?</strong> Tap <em>Print / Save PDF</em> and choose <em>Save as PDF</em> as your printer destination, with Landscape orientation and A4 paper size selected.</li>
-            </ul>
-            <p>Need to browse individual periods before building a full day's sheet? Visit our <a href="testplan.html">Standard Lesson Plan Browser</a> or return to the <a href="odisha-lesson-plan.html">Lesson Plan Hub</a>.</p>
-        </section>
+        <details class="info-toggle no-print">
+            <summary>A4 Print Tips &amp; FAQ</summary>
+            <div class="info-body">
+                <h3>Odisha Daily &amp; Weekly A4 Lesson Planner</h3>
+                <p>Builds clean <strong>A4 landscape Panchapadi lesson plans</strong> for Sisu Vatika and Classes 1 to 8 from our offline database of 61 subjects, 890 chapters, and 10,100 periods — completely inside your browser.</p>
+                <ul>
+                    <li><strong>Page layout:</strong> 6 periods fit cleanly on one A4 landscape page. Toggle <em>With Dates</em> or <em>Without Dates</em> anytime in builder or preview mode.</li>
+                    <li><strong>Inline editing:</strong> Tap any cell in the preview table to adjust wording before printing or exporting PDF.</li>
+                    <li><strong>Saving PDF on Android / Desktop:</strong> Tap <em>Print / Save PDF</em> and select <em>Save as PDF</em>, Paper size <em>A4</em>, Orientation <em>Landscape</em>.</li>
+                    <li><strong>Clean printouts:</strong> This reference drawer, ads, headers, and footers are automatically hidden when printing or saving PDF.</li>
+                    <li><strong>Privacy:</strong> School name, teacher name, and period selections remain strictly in your device's local storage and are never uploaded.</li>
+                </ul>
+                <p>Want to read individual periods without building a sheet? Open the <a href="testplan.html">Standard Lesson Plan Browser</a> or visit the <a href="odisha-lesson-plan.html">Lesson Plan Hub</a>.</p>
+            </div>
+        </details>
     </main>
 
     <footer class="site-footer no-print">

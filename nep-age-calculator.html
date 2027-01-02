@@ -248,6 +248,18 @@
         .site-footer .flinks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 8px; }
         .site-footer .flinks a { color: var(--primary-blue); text-decoration: none; font-weight: 600; }
         .site-footer .flinks a:hover { text-decoration: underline; }
+        details.info-toggle { background: var(--white); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-sm); overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 13px 16px; font-size: 0.92rem; font-weight: 700; color: var(--primary-blue); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 1.2rem; font-weight: 600; line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--border); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle .info-body { padding: 14px 16px; font-size: 0.9rem; color: #374151; }
+        details.info-toggle .info-body h3 { color: var(--text-dark); font-size: 0.95rem; margin: 12px 0 6px; }
+        details.info-toggle .info-body h3:first-child { margin-top: 0; }
+        details.info-toggle .info-body p { margin-bottom: 8px; }
+        details.info-toggle .info-body ul { margin: 4px 0 10px 20px; }
+        details.info-toggle .info-body li { margin: 4px 0; }
     </style>
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-1373781193227796">
@@ -313,41 +325,35 @@
             </div>
         </div>
 
-        <section class="card guide-card" aria-labelledby="nepGuideTitle">
-            <h2 id="nepGuideTitle">NEP 2020 &amp; Odisha School Admission Age Eligibility Guide</h2>
-            <p>Under the <strong>National Education Policy (NEP) 2020</strong> 5+3+3+4 curricular structure adopted in Odisha government and aided schools, children enter formal schooling through the Foundational Stage. Checking a child's exact age against the prescribed cut-off date ensures smooth enrollment during the annual admission drive.</p>
+        <details class="info-toggle">
+            <summary>Admission Age Rules &amp; Documents</summary>
+            <div class="info-body">
+                <h3>NEP 2020 Odisha Admission Age Table</h3>
+                <p>Under the <strong>National Education Policy (NEP) 2020</strong> 5+3+3+4 Foundational Stage adopted in Odisha schools, exact age is checked as of <strong>1st September</strong> of the selected academic session.</p>
+                <table class="elig-table">
+                    <thead>
+                        <tr><th>Stage / Class</th><th>Required Age (as on 1st Sept)</th><th>Entry Focus</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Below 5 years</td><td>Under 5 years</td><td>Anganwadi / early childhood care (ECCE)</td></tr>
+                        <tr><td><strong>Sishu Vatika (Pre-School)</strong></td><td>5 years to less than 6 years</td><td>Play-based school readiness</td></tr>
+                        <tr><td><strong>Class 1</strong></td><td>6 years and above</td><td>Primary schooling &amp; FLN foundation</td></tr>
+                    </tbody>
+                </table>
 
-            <table class="elig-table">
-                <thead>
-                    <tr><th>Stage / Class</th><th>Required Age (as on 1st September)</th><th>Typical Entry Focus</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Below 5 years</td><td>Under 5 years</td><td>Anganwadi / early childhood care (ECCE)</td></tr>
-                    <tr><td><strong>Sishu Vatika (Pre-School)</strong></td><td>5 years to less than 6 years</td><td>Play-based school readiness</td></tr>
-                    <tr><td><strong>Class 1</strong></td><td>6 years and above</td><td>Primary schooling &amp; FLN foundation</td></tr>
-                </tbody>
-            </table>
+                <h3>Common Admission Documents</h3>
+                <ul>
+                    <li>Official Birth Certificate issued by the local civic body or hospital.</li>
+                    <li>Child's Aadhaar card (if already issued) and parent/guardian ID proof.</li>
+                    <li>Recent passport-size photograph and Transfer Certificate (where applicable for later classes).</li>
+                </ul>
 
-            <h3>How to Check Eligibility</h3>
-            <ol>
-                <li>Enter the student's name (optional — processed only on your device and never uploaded).</li>
-                <li>Select the exact <strong>Date of Birth</strong> shown on the child's Birth Certificate.</li>
-                <li>Choose the target <strong>Academic Year</strong> (for example, 2027–28 uses 1st September 2027 as the cut-off date).</li>
-                <li>Tap <strong>Check Eligibility</strong> to view the exact age in years, months, and days along with the eligible class.</li>
-            </ol>
-
-            <h3>Common Documents Helpful During Admission</h3>
-            <ul>
-                <li>Copy of official Birth Certificate issued by the local civic body or hospital.</li>
-                <li>Child's Aadhaar card (if already issued) and parent/guardian identity proof.</li>
-                <li>Recent passport-size photograph and Transfer Certificate (where applicable for later classes).</li>
-            </ul>
-
-            <h3>Frequently Asked Questions</h3>
-            <p><strong>What cut-off date does this calculator use?</strong> It calculates exact completed age as of 1st September of the selected academic year, matching the Odisha school admission reference rule shown above.</p>
-            <p><strong>Is student information saved online?</strong> No. Everything runs inside your browser on your phone or computer with zero server uploads.</p>
-            <p><strong>Should schools verify official orders?</strong> Yes. Because age relaxation or date-of-cut-off circulars can be updated by the School &amp; Mass Education Department for a specific academic session, always confirm final admission decisions with the latest official circular.</p>
-        </section>
+                <h3>Quick FAQ</h3>
+                <p><strong>What cut-off date applies?</strong> Exact completed age as of 1st September of the chosen academic year (for example, 1st September 2027 for 2027–28).</p>
+                <p><strong>Is student data saved online?</strong> No. All calculations run locally inside your browser with zero server uploads.</p>
+                <p><strong>Should schools confirm official circulars?</strong> Yes. Because age relaxation or cut-off orders can be updated by the School &amp; Mass Education Department, always verify final admission decisions with the latest official notification.</p>
+            </div>
+        </details>
 
         <footer class="site-footer">
             <div class="flinks">

@@ -175,6 +175,16 @@
         .site-footer .links a:hover { color: var(--primary); text-decoration: underline; }
 
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+        details.info-toggle { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle .info-body { padding: 14px 18px 18px; }
+        details.info-toggle .steps { margin-top: 0; }
+        details.info-toggle .about { margin-top: 14px; border: 0; box-shadow: none; padding: 0; }
+        @media print { details.info-toggle { display: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -228,7 +238,7 @@
         <section class="hero" aria-labelledby="heroTitle">
             <span class="tag" lang="or">ଶିକ୍ଷାଦାନ ଯୋଜନା</span>
             <h2 id="heroTitle">Odisha Lesson Plan Generator</h2>
-            <p>Offline-ready Panchapadi lesson plans for Sisu Vatika &amp; Class 1–8 (10,100 complete periods), aligned with the 2026–27 textbooks — browse period by period or print daily &amp; weekly A4 plans.</p>
+            <p>Offline Panchapadi lesson plans for Sisu Vatika &amp; Class 1–8 — browse or print A4 plans.</p>
         </section>
 
         <div class="search" role="search">
@@ -245,7 +255,7 @@
                     <span class="ico"><svg class="i"><use href="#i-lesson"/></svg></span>
                     <span class="card-body">
                         <h3>Standard Lesson Plan</h3>
-                        <p>Instant offline load — Sisu Vatika &amp; Class 1–8 complete with CG, Competency, LO, 5 Panchapadi steps &amp; TLM.</p>
+                        <p>Browse Sisu Vatika &amp; Class 1–8 plans period by period.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -253,7 +263,7 @@
                     <span class="ico"><svg class="i"><use href="#i-print"/></svg></span>
                     <span class="card-body">
                         <h3>Daily Printable Lesson Plan <span class="badge">New</span></h3>
-                        <p>Build a daily or weekly 6-period A4 landscape plan, print with or without dates, or share as PDF.</p>
+                        <p>Build &amp; print 6-period daily or weekly A4 plans.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -266,20 +276,25 @@
             <button class="btn" type="button" id="emptyReset">Show all tools</button>
         </div>
 
-        <section class="steps" aria-labelledby="g2">
-            <div class="group-head"><h2 id="g2">How it works</h2></div>
-            <ol>
-                <li><strong>Set up once</strong>Add your school, name and number of periods. It is remembered on your phone.</li>
-                <li><strong>Pick your lessons</strong>Choose class, subject, chapter and period for each of your periods.</li>
-                <li><strong>Print or share</strong>Get a single-day or auto-weekly plan, edit the text, then print or send as PDF.</li>
-            </ol>
-        </section>
+        <details class="info-toggle">
+            <summary>About Panchapadi Lesson Plans</summary>
+            <div class="info-body">
+                <section class="steps" aria-labelledby="g2">
+                    <div class="group-head"><h2 id="g2">Quick steps</h2></div>
+                    <ol>
+                        <li><strong>Set up once</strong>Add your school, name and number of periods. It is remembered on your phone.</li>
+                        <li><strong>Pick your lessons</strong>Choose class, subject, chapter and period for each of your periods.</li>
+                        <li><strong>Print or share</strong>Get a single-day or auto-weekly plan, edit the text, then print or send as PDF.</li>
+                    </ol>
+                </section>
 
-        <article class="about">
-            <h2>About Odisha Lesson Plans <span lang="or">(ଶିକ୍ଷାଦାନ ଯୋଜନା)</span></h2>
-            <p>Generate compliant daily and weekly teaching notes aligned with <strong>Odisha SCERT</strong> 2026–27 textbooks and the National Curriculum Framework (NCF). Our offline-first lesson plan database covers <strong>Sisu Vatika and Classes 1 to 8</strong> across <strong>61 subjects, 890 chapters, and 10,100 complete periods</strong> so primary and upper primary teachers across Odisha can prepare quickly even on a weak mobile connection.</p>
-            <p>Every period entry follows the five-stage <strong>Panchapadi</strong> classroom pedagogy — <strong>Adheeti (ଅଧୀତି)</strong> for introduction, <strong>Bodh (ବୋଧ)</strong> for concept exploration, <strong>Abhyas (ଅଭ୍ୟାସ)</strong> for guided practice, <strong>Prayog (ପ୍ରୟୋଗ)</strong> for application, and <strong>Prasar (ପ୍ରସାର)</strong> for expansion — complete with Curricular Goals, Competencies, Learning Outcomes, and TLM. Use the <strong>Standard Lesson Plan</strong> tool to browse and copy individual periods, or open the <strong>Daily Printable Lesson Plan</strong> tool to arrange up to 6 periods per A4 landscape sheet, edit any cell inline, and print or share as PDF.</p>
-        </article>
+                <article class="about">
+                    <h2>About Odisha Lesson Plans <span lang="or">(ଶିକ୍ଷାଦାନ ଯୋଜନା)</span></h2>
+                    <p>Offline-first daily and weekly teaching notes aligned with <strong>Odisha SCERT</strong> 2026–27 textbooks and the Odisha Curriculum Framework (OCF), covering <strong>Sisu Vatika and Classes 1 to 8</strong> (61 subjects, 890 chapters, and 10,100 complete periods).</p>
+                    <p>Every period follows the five-stage <strong>Panchapadi</strong> pedagogy — <strong>Adheeti (ଅଧୀତି — Introduction)</strong>, <strong>Bodh (ବୋଧ — Concept Exploration)</strong>, <strong>Abhyas (ଅଭ୍ୟାସ — Guided Practice)</strong>, <strong>Prayog (ପ୍ରୟୋଗ — Application)</strong>, and <strong>Prasar (ପ୍ରସାର — Expansion)</strong> — complete with Curricular Goals (CG), Competencies, Learning Outcomes (LO), and suggested Teaching-Learning Materials (TLM). Browse individual periods in the <strong>Standard Lesson Plan</strong> or build 6-period daily and weekly A4 landscape sheets with optional dates in the <strong>Daily Printable Lesson Plan</strong>. All school profile details stay stored privately on your own device.</p>
+                </article>
+            </div>
+        </details>
     </main>
 
     <footer class="site-footer">

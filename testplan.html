@@ -163,6 +163,19 @@
         .site-footer .flinks a { color: var(--text); text-decoration: none; font-weight: 600; padding: 4px 0; }
         .site-footer .flinks a:hover { color: var(--primary); text-decoration: underline; }
         @media print { .no-print, .guide-section, .site-footer { display: none !important; } }
+        details.info-toggle { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle .info-body { padding: 14px 18px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+        details.info-toggle .info-body h3 { color: var(--text); font-size: 14.5px; font-weight: 800; margin: 12px 0 6px; }
+        details.info-toggle .info-body h3:first-child { margin-top: 0; }
+        details.info-toggle .info-body p { margin-bottom: 8px; }
+        details.info-toggle .info-body ol { margin: 4px 0 10px 20px; }
+        details.info-toggle .info-body li { margin: 4px 0; }
+        details.info-toggle .info-body strong { color: var(--text); }
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
@@ -232,29 +245,29 @@
         <div id="lesson-plan-viewer" hidden></div>
     </main>
 
-    <section class="wrap guide-section no-print" aria-labelledby="tpGuideTitle">
-        <div class="guide-card">
-            <h2 id="tpGuideTitle">About the Odisha Panchapadi Lesson Plan Browser</h2>
-            <p>This offline-first lesson plan database provides structured, period-by-period teaching plans for <strong>Sisu Vatika and Classes 1 to 8</strong> across Odisha government and aided schools. It covers <strong>61 subjects, 890 chapters, and 10,100 complete periods</strong> aligned with the 2026–27 Odisha SCERT textbooks and competency-based curriculum framework.</p>
-            <p>Each period loads quickly on low-bandwidth mobile connections directly from cached curriculum files, with no sign-up required. Teachers can browse class by class, move between previous and next periods, and copy any lesson plan with one tap for school diaries or sharing.</p>
+    <section class="wrap guide-section no-print" aria-label="Panchapadi steps and coverage">
+        <details class="info-toggle no-print">
+            <summary>Panchapadi 5 Steps &amp; Coverage</summary>
+            <div class="info-body">
+                <h3>Odisha SCERT Curriculum Coverage</h3>
+                <p>Offline-first period-by-period lesson plan database for <strong>Sisu Vatika and Classes 1 to 8</strong> covering <strong>61 subjects, 890 chapters, and 10,100 complete periods</strong> aligned with 2026–27 Odisha SCERT textbooks and the Odisha Curriculum Framework (OCF). Data loads locally from compressed curriculum files with no login required, works smoothly on slow rural mobile networks, and lets teachers copy any period or jump between previous and next periods in one tap.</p>
 
-            <h3>What Every Lesson Plan Includes: The 5 Panchapadi Steps</h3>
-            <p>Every period entry follows the Odisha SCERT / NCF Panchapadi pedagogy structure along with its Curricular Goal (CG), Competency, Learning Outcomes (LO), and suggested Teaching-Learning Materials (TLM):</p>
-            <ol>
-                <li><strong>Adheeti (ଅଧୀତି — Introduction):</strong> Warm-up discussion, prior-knowledge recall, or motivating activity to connect the day's topic with students' daily life.</li>
-                <li><strong>Bodh (ବୋଧ — Concept Exploration):</strong> Guided explanation, reading, demonstration, or concrete examples to build clear conceptual understanding.</li>
-                <li><strong>Abhyas (ଅଭ୍ୟାସ — Guided Practice):</strong> Pair work, blackboard problems, reading drills, or textbook exercises performed with teacher feedback.</li>
-                <li><strong>Prayog (ପ୍ରୟୋଗ — Application):</strong> Independent tasks, creative questions, or real-life problem solving where learners apply the new skill.</li>
-                <li><strong>Prasar (ପ୍ରସାର — Expansion &amp; Closure):</strong> Recap, quick assessment check, home task, or extension activity connecting to future lessons.</li>
-            </ol>
-
-            <h3>Need a Printed Daily or Weekly A4 Register?</h3>
-            <p>If you want to combine up to 6 periods onto a single A4 landscape sheet (with or without dates), edit text inline, and export or share a clean PDF, switch to our Daily Printable Lesson Planner below.</p>
-            <div class="guide-links">
-                <a href="printtest.html">Open Daily Printable A4 Planner &rarr;</a>
-                <a href="odisha-lesson-plan.html">Back to Lesson Plan Hub</a>
+                <h3>The 5 Panchapadi Steps</h3>
+                <p>Every period entry follows the NCF / SCERT Panchapadi classroom structure along with its Curricular Goal (CG), Competency, Learning Outcomes (LO), and practical Teaching-Learning Materials (TLM):</p>
+                <ol>
+                    <li><strong>Adheeti (ଅଧୀତି — Introduction):</strong> Warm-up discussion, songs, questions, or prior-knowledge recall connecting the day's topic with learners' everyday experiences.</li>
+                    <li><strong>Bodh (ବୋଧ — Concept Exploration):</strong> Guided explanation, storytelling, demonstration, or textbook reading to help students build clear understanding.</li>
+                    <li><strong>Abhyas (ଅଭ୍ୟାସ — Guided Practice):</strong> Pair work, group tasks, blackboard exercises, or oral drills completed with timely teacher feedback.</li>
+                    <li><strong>Prayog (ପ୍ରୟୋଗ — Application):</strong> Independent questions, hands-on activities, or real-life problem solving where learners apply the new competency.</li>
+                    <li><strong>Prasar (ପ୍ରସାର — Expansion &amp; Closure):</strong> Quick recap, formative assessment check, simple home task, and connection to the upcoming period.</li>
+                </ol>
+                <p><strong>Need a printed register?</strong> Open the Daily Printable A4 Planner to arrange up to 6 periods on a single A4 landscape sheet, toggle dates on or off, edit any table cell inline, and print or share as PDF directly from your phone or computer.</p>
+                <div class="guide-links">
+                    <a href="printtest.html">Open Daily Printable A4 Planner &rarr;</a>
+                    <a href="odisha-lesson-plan.html">Back to Lesson Plan Hub</a>
+                </div>
             </div>
-        </div>
+        </details>
     </section>
 
     <footer class="site-footer no-print">

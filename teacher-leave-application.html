@@ -268,6 +268,14 @@
             body > *:not(#printImg) { display: none !important; }
             #printImg.print-only { display: block; width: 210mm; height: auto; margin: 0; }
         }
+        details.info-toggle { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle > .about { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px 18px; }
+        @media print { details.info-toggle { display: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -439,7 +447,9 @@
             </div>
         </div>
 
-        <section class="about" aria-label="About the leave application writer">
+        <details class="info-toggle">
+            <summary>About Leave Writer &amp; FAQ</summary>
+            <section class="about" aria-label="About the leave application writer">
             <div>
                 <h2>Leave applications in a minute</h2>
                 <p>Choose casual, medical, earned, maternity, paternity, child care or special casual leave, or ask permission to come late or leave early. The number of days is counted from your dates and the letter is written in simple, polite English.</p>
@@ -452,6 +462,7 @@
                 <details><summary>Is my signature safe?</summary><p>It never leaves your device. Use Remove under Signature or Clear saved details to delete it.</p></details>
             </div>
         </section>
+        </details>
     </main>
 
     <footer class="site-footer">

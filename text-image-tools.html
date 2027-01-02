@@ -241,6 +241,14 @@
         .spin { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+        details.info-toggle { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle > .about { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px 18px; }
+        @media print { details.info-toggle { display: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -320,6 +328,8 @@
                 <a class="tile t-violet" href="#words"><span class="ico" aria-hidden="true"><svg class="i"><use href="#i-num"/></svg></span><h3>Number to Words</h3><p>Rupees in words, with Odia digits.</p></a>
             </div>
 
+            <details class="info-toggle">
+            <summary>About Tools &amp; FAQ</summary>
             <section class="about" aria-label="About these tools">
                 <div>
                     <h2>Made for everyday school work</h2>
@@ -333,6 +343,7 @@
                     <details><summary>Does it work for Odia text?</summary><p>Yes. The word counter and text tools work with Odia and English.</p></details>
                 </div>
             </section>
+        </details>
         </div>
 
         <!-- PHOTO RESIZER -->

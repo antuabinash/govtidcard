@@ -372,6 +372,14 @@
         @media (prefers-reduced-motion: reduce) {
             * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
         }
+        details.info-toggle { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+        details.info-toggle > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; user-select: none; }
+        details.info-toggle > summary::-webkit-details-marker { display: none; }
+        details.info-toggle > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--primary); line-height: 1; }
+        details.info-toggle[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+        details.info-toggle[open] > summary::after { content: "−"; }
+        details.info-toggle > .about { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px 18px; }
+        @media print { details.info-toggle { display: none !important; } }
     </style>
 <!-- Google Analytics 4: Measurement ID is set below. -->
 <script>
@@ -502,7 +510,7 @@
                     <span class="card-body">
                         <h3>Lesson Plan <span class="badge">Daily</span></h3>
                         <span class="or" lang="or">ଶିକ୍ଷାଦାନ ଯୋଜନା</span>
-                        <p>Make a daily Odia lesson plan in a few taps. Print or share it.</p>
+                        <p>Daily &amp; weekly Odia lesson plans.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -511,7 +519,7 @@
                     <span class="card-body">
                         <h3>Text Books</h3>
                         <span class="or" lang="or">ପାଠ୍ୟ ପୁସ୍ତକ</span>
-                        <p>Download Odia medium books for Class 1 to 10 as PDF.</p>
+                        <p>Class 1–10 Odia medium textbook PDFs.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -520,7 +528,7 @@
                     <span class="card-body">
                         <h3>Study Notes</h3>
                         <span class="or" lang="or">ପାଠ ସାରାଂଶ</span>
-                        <p>Odia chapter summaries and key points for Class 1 to 8.</p>
+                        <p>Class 1–8 chapter summaries &amp; key points.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -536,7 +544,7 @@
                     <span class="card-body">
                         <h3>Holidays</h3>
                         <span class="or" lang="or">ଛୁଟି ତାଲିକା</span>
-                        <p>Complete 2027 Odisha school holiday list &amp; schedule.</p>
+                        <p>2027 Odisha school holiday list.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -544,7 +552,7 @@
                     <span class="ico"><svg class="i"><use href="#i-calendar"/></svg></span>
                     <span class="card-body">
                         <h3>Academic Calendar</h3>
-                        <p>Official Odisha school academic calendar &amp; events.</p>
+                        <p>Month-wise school calendar &amp; events.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -553,7 +561,7 @@
                     <span class="card-body">
                         <h3>Annual Plan <span class="badge">New</span></h3>
                         <span class="or" lang="or">ବାର୍ଷିକ ଶୈକ୍ଷିକ ଯୋଜନା</span>
-                        <p>Month-wise plan for Class 3 to 8. Tap to open the PDF.</p>
+                        <p>Class 3–8 month-wise syllabus PDFs.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -562,7 +570,7 @@
                     <span class="card-body">
                         <h3>MSM Resources <span class="badge">New</span></h3>
                         <span class="or" lang="or">ଏମ.ଏସ.ଏମ. ସମ୍ବଳ</span>
-                        <p>Monthly cluster meeting PDFs and key points.</p>
+                        <p>Monthly cluster meeting PDFs &amp; points.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -570,7 +578,7 @@
                     <span class="ico"><svg class="i"><use href="#i-target"/></svg></span>
                     <span class="card-body">
                         <h3>New Learning Outcomes <span class="badge">New</span></h3>
-                        <p>Track Odisha OCF learning outcomes by class.</p>
+                        <p>Class-wise Odisha OCF outcomes.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -585,7 +593,7 @@
                     <span class="ico"><svg class="i"><use href="#i-pen"/></svg></span>
                     <span class="card-body">
                         <h3>Leave Writer</h3>
-                        <p>Auto-generate Odisha teacher casual leave applications.</p>
+                        <p>Generate teacher casual leave letters.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -593,7 +601,7 @@
                     <span class="ico"><svg class="i"><use href="#i-bowl"/></svg></span>
                     <span class="card-body">
                         <h3>MDM Calculator <span class="badge">New</span></h3>
-                        <p>Calculate daily Odisha Mid-Day Meal ration &amp; cost.</p>
+                        <p>Daily Mid-Day Meal ration &amp; cost.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -601,7 +609,7 @@
                     <span class="ico"><svg class="i"><use href="#i-calc"/></svg></span>
                     <span class="card-body">
                         <h3>Age Calculator</h3>
-                        <p>Check NEP 2020 school admission age eligibility.</p>
+                        <p>Check NEP 2020 admission age.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -609,7 +617,7 @@
                     <span class="ico"><svg class="i"><use href="#i-id"/></svg></span>
                     <span class="card-body">
                         <h3>Student ID <span class="badge">New</span></h3>
-                        <p>Order high-quality school student ID cards.</p>
+                        <p>Order school student ID cards.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -617,7 +625,7 @@
                     <span class="ico"><svg class="i"><use href="#i-photo"/></svg></span>
                     <span class="card-body">
                         <h3>Text &amp; Image Tools <span class="badge">New</span></h3>
-                        <p>Resize photos to 50 KB, make PDFs, count words and more.</p>
+                        <p>Photo resizer, PDF maker &amp; text tools.</p>
                     </span>
                     <svg class="i chev"><use href="#i-chev"/></svg>
                 </a>
@@ -644,7 +652,9 @@
         </div>
 
         <!-- About + FAQ -->
-        <section class="about" aria-label="About Sikhyak Sathi">
+        <details class="info-toggle">
+            <summary>About Sikhyak Sathi &amp; FAQ</summary>
+            <section class="about" aria-label="About Sikhyak Sathi">
             <div>
                 <h2>Everything an Odisha teacher needs, in one place</h2>
                 <p>
@@ -679,6 +689,7 @@
                 </details>
             </div>
         </section>
+        </details>
     </main>
 
     <!-- ================= FOOTER ================= -->
