@@ -550,8 +550,8 @@
                     <input type="date" id="weeklyStartDate" class="field-input">
                 </div>
                 <div class="field">
-                    <label for="weeklyNumDays">Days to Generate</label>
-                    <input type="number" id="weeklyNumDays" class="field-input" min="1" max="200" value="6" inputmode="numeric">
+                    <label for="weeklyNumDays">Days to Generate (Max 7 days)</label>
+                    <input type="number" id="weeklyNumDays" class="field-input" min="1" max="7" value="6" inputmode="numeric" oninput="if(+this.value>7)this.value=7;">
                 </div>
                 <div id="weekly-date-options-extra" style="display:flex;flex-direction:column;gap:14px;">
                     <div class="field" style="flex-direction: row; align-items: center; gap: 10px;">
@@ -1376,7 +1376,12 @@
             const schoolName  = document.getElementById('schoolName').value  || '_______________________';
             const teacherName = document.getElementById('teacherName').value || '_______________________';
 
-            const numDays = parseInt(document.getElementById('weeklyNumDays').value) || 6;
+            const rawDays = parseInt(document.getElementById('weeklyNumDays').value, 10);
+            if (!rawDays || rawDays < 1 || rawDays > 7) {
+                document.getElementById('weeklyNumDays').value = Math.min(7, Math.max(1, rawDays || 6));
+                return showToast('Weekly plan can be generated for 1 to 7 days only.');
+            }
+            const numDays = rawDays;
             const startDateRaw = document.getElementById('weeklyStartDate').value || new Date().toISOString().split('T')[0];
             if (dateMode === 'with' && !document.getElementById('weeklyStartDate').value) {
                 return showToast('Please select a start date.');
