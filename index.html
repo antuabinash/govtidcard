@@ -298,6 +298,8 @@
         .promo-btn svg.i { width: 17px; height: 17px; fill: currentColor; stroke: none; }
         .promo-x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: transparent; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--muted); }
         .promo-x svg.i { width: 18px; height: 18px; }
+        .promo-blue { margin-top: 14px; background: linear-gradient(135deg, rgba(47, 91, 234, 0.14), rgba(14, 159, 135, 0.12)); border-color: rgba(47, 91, 234, 0.32); }
+        .promo-blue .promo-ico { background: linear-gradient(150deg, #2F5BEA, #0E9F87); box-shadow: 0 8px 18px rgba(47, 91, 234, 0.25); }
         @media (max-width: 350px) { .promo { flex-direction: column; align-items: flex-start; } .promo-body { padding-right: 0; } .promo-x { top: 8px; } }
         .empty { text-align: center; padding: 44px 20px; margin-top: 24px; background: var(--surface); border: 1px dashed var(--line); border-radius: 20px; }
         .empty .big { font-size: 34px; }
@@ -641,15 +643,24 @@
             </div>
         </section>
 
-        <!-- Own app promo (hidden while searching, dismissible) -->
+        <!-- Own app promos (hidden while searching, dismissible) -->
         <aside class="promo" id="promo" aria-labelledby="promoTitle">
-            <span class="promo-ico" aria-hidden="true"><svg class="i"><use href="#i-smile"/></svg></span>
+            <span class="promo-ico" aria-hidden="true"><svg class="i"><use href="#i-smile"/></svg><img src="odia-kidsapp-icon.png" alt="Odia KidsApp logo" width="56" height="56" loading="lazy" decoding="async" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"></span>
             <div class="promo-body">
                 <h2 id="promoTitle">Odia KidsApp</h2>
                 <p>A learning app in Odia for children. Share it with your students' families.</p>
                 <a class="promo-btn" id="promoLink" href="https://play.google.com/store/apps/details?id=com.odia.kidsapp&amp;referrer=utm_source%3Dsikhyaksathi%26utm_medium%3Dhome" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg> Get it on Google Play</a>
             </div>
             <button class="promo-x" id="promoClose" type="button" aria-label="Hide this for now"><svg class="i"><use href="#i-x"/></svg></button>
+        </aside>
+        <aside class="promo promo-blue" id="promoBooks" aria-labelledby="promoBooksTitle">
+            <span class="promo-ico" aria-hidden="true"><svg class="i"><use href="#i-books"/></svg><img src="odisha-allbooks-icon.png" alt="Odisha 1 To 10 All Books logo" width="56" height="56" loading="lazy" decoding="async" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"></span>
+            <div class="promo-body">
+                <h2 id="promoBooksTitle">Odisha 1 To 10 All Books</h2>
+                <p>All Class 1 to 10 BSE Odisha textbooks in one Android app.</p>
+                <a class="promo-btn" id="promoBooksLink" href="https://play.google.com/store/apps/details?id=com.pabitra.allbooks&amp;pcampaignid=web_share" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg> Get it on Google Play</a>
+            </div>
+            <button class="promo-x" id="promoBooksClose" type="button" aria-label="Hide this for now"><svg class="i"><use href="#i-x"/></svg></button>
         </aside>
 
         <!-- Empty search state -->
@@ -964,9 +975,15 @@
         var emptyState = $("#emptyState");
         var statusEl = $("#searchStatus");
         var promo = $("#promo"), PROMO_KEY = "ss_promo_kids", promoOff = false;
+        var promoBooks = $("#promoBooks"), PROMO_BOOKS_KEY = "ss_promo_allbooks", promoBooksOff = false;
         try { var pt = +localStorage.getItem(PROMO_KEY) || 0; promoOff = pt && (Date.now() - pt) < 14 * 864e5; } catch (e) {}
-        function syncPromo(searching) { promo.hidden = promoOff || searching; }
+        try { var pbt = +localStorage.getItem(PROMO_BOOKS_KEY) || 0; promoBooksOff = pbt && (Date.now() - pbt) < 14 * 864e5; } catch (e) {}
+        function syncPromo(searching) {
+            promo.hidden = promoOff || searching;
+            if (promoBooks) promoBooks.hidden = promoBooksOff || searching;
+        }
         $("#promoClose").addEventListener("click", function () { promoOff = true; syncPromo(false); try { localStorage.setItem(PROMO_KEY, String(Date.now())); } catch (e) {} });
+        if (promoBooks) $("#promoBooksClose").addEventListener("click", function () { promoBooksOff = true; syncPromo(false); try { localStorage.setItem(PROMO_BOOKS_KEY, String(Date.now())); } catch (e) {} });
         syncPromo(false);
 
         cards.forEach(function (c) {
