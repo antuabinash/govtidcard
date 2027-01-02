@@ -230,7 +230,6 @@
                 <div class="eyebrow" id="hEye">Study Zone</div>
                 <h1 id="hTitle">MCQ Practice</h1>
             </div>
-            <a href="odisha-study-notes.html" class="pill-link">Notes</a>
             <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme">&#9790;</button>
         </div>
     </header>
@@ -320,7 +319,7 @@
                 <h3>What Is Included in This Free Study Zone?</h3>
                 <p>Sikhyak Sathi brings together <strong>17,057 free multiple-choice questions across 486 sets</strong>: chapter-wise <strong>Odisha school textbook MCQs (Classes 3 to 10 — 13,101 questions across 428 chapters)</strong>, <strong>OTET Paper-I &amp; Paper-II previous year questions (2024–2026 — 2,276 questions across 44 papers)</strong>, and <strong>Odisha Junior Teacher 2023 PYQ shift papers (1,680 questions across 14 shifts)</strong> — all free without any account or OTP login.</p>
                 <p>Subjects covered across Odisha textbooks include Odia, English, EVS, Science, Social Science (SSC), Hindi, History, Geography, Life Science, Physical Science, and Class 10 Parikhya Darpan sets. Every chapter also has a dedicated Q&amp;A study page so students and teachers can revise directly in text form or print sets for classroom quizzes.</p>
-                <p>In <strong>Practice mode</strong>, you get immediate green/red feedback and Odia explanations after every question. In <strong>Exam mode</strong>, a countdown timer simulates real test conditions with a full score summary and wrong-answer review at the end. Best scores stay saved locally in your browser on this device, and you can share quiz scores on WhatsApp after finishing any test. Looking for Odia chapter summaries and key points? Tap <a href="odisha-study-notes.html">Study Notes</a> above.</p>
+                <p>In <strong>Practice mode</strong>, you get immediate green/red feedback and Odia explanations after every question. In <strong>Exam mode</strong>, a countdown timer simulates real test conditions with a full score summary and wrong-answer review at the end. Best scores stay saved locally in your browser on this device, and you can share quiz scores on WhatsApp after finishing any test. Preparing for OTET? Check past exam dates and pattern in the <a href="otet-syllabus-schedule.html">OTET Exam Schedule</a>.</p>
             </div>
         </details>
     </main>
@@ -329,7 +328,6 @@
         <div class="wrap">
             <div class="flinks">
                 <a href="./">Home</a>
-                <a href="odisha-study-notes.html">Study Notes</a>
                 <a href="odisha-lesson-plan.html">Lesson Plan</a>
                 <a href="otet-syllabus-schedule.html">OTET Schedule</a>
                 <a href="about.html">About</a>
@@ -423,6 +421,14 @@
             $('hTitle').textContent = title;
         }
 
+        function syncCatalogHeader() {
+            if (state.cat === 'otet' || state.cat === 'junior-teacher') {
+                setHeader('Teacher Exam Prep', 'OTET & Teacher Exam');
+            } else {
+                setHeader('Class 3–10', 'MCQ Practice');
+            }
+        }
+
         function showCatalog(push) {
             stopTimer();
             state.view = 'catalog';
@@ -430,9 +436,10 @@
             $('catalogView').hidden = false;
             $('playerView').hidden = true;
             $('resultView').hidden = true;
-            setHeader('Study Zone', 'MCQ Practice');
+            syncCatalogHeader();
             if (push !== false) {
-                try { history.replaceState(null, '', location.pathname); } catch (e) {}
+                var suffix = state.cat !== 'textbooks' ? '?cat=' + encodeURIComponent(state.cat) : '';
+                try { history.replaceState(null, '', location.pathname + suffix); } catch (e) {}
             }
             renderCatalog();
         }
@@ -673,6 +680,9 @@
             btn.addEventListener('click', function () {
                 state.cat = btn.getAttribute('data-cat');
                 state.group = 'All'; state.sub = 'All';
+                syncCatalogHeader();
+                var suffix = state.cat !== 'textbooks' ? '?cat=' + encodeURIComponent(state.cat) : '';
+                try { history.replaceState(null, '', location.pathname + suffix); } catch (e) {}
                 renderCatalog();
             });
         });
@@ -734,9 +744,14 @@
         });
         $('submitExamBtn').addEventListener('click', finishQuiz);
         window.addEventListener('popstate', function () {
-            var qp = new URLSearchParams(location.search).get('quiz');
+            var sp = new URLSearchParams(location.search);
+            var qp = sp.get('quiz');
+            var cp = sp.get('cat');
             if (qp) openQuiz(qp, false);
-            else showCatalog(false);
+            else {
+                if (cp === 'textbooks' || cp === 'otet' || cp === 'junior-teacher') state.cat = cp;
+                showCatalog(false);
+            }
         });
 
         // Load catalog
@@ -753,9 +768,15 @@
                 if (data.stats) {
                     $('totalStat').textContent = data.stats.questions.toLocaleString('en-IN') + ' total Qs';
                 }
-                var qp = new URLSearchParams(location.search).get('quiz');
+                var sp = new URLSearchParams(location.search);
+                var qp = sp.get('quiz');
+                var cp = sp.get('cat');
                 if (qp) openQuiz(qp, false);
-                else renderCatalog();
+                else {
+                    if (cp === 'textbooks' || cp === 'otet' || cp === 'junior-teacher') state.cat = cp;
+                    syncCatalogHeader();
+                    renderCatalog();
+                }
             })
             .catch(function () {
                 $('listCount').textContent = 'Could not load MCQ catalog.';
